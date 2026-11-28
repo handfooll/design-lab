@@ -1,0 +1,88 @@
+#!/bin/zsh
+# design — grow a personal library of website designs (design-lab skill).
+#
+#   design add <url|tab-part> [slug] [--screens N] [--no-export] [--structure-only]
+#                                                    capture a site from Safari into the library
+#                                                    (+ export of all its JS/CSS/JSON/fonts/storage)
+#                                                    --structure-only: measurements only; no screenshots,
+#                                                    no export, media URLs and page text scrubbed
+#   design list                                      every site, analysed or not, with its tags
+#   design show <slug>                               paths + summary of one site
+#   design search <words...>                         find techniques/sites by words or #tags
+#   design mix <slug> <slug> [...]                   side-by-side tokens + signature moves, for mixing
+#                                                    (primitive slugs show their card head)
+#   design open                                      open the library folder in Finder
+#   design prim find <words> [--stack html|react] [--online] [--refresh]
+#                                                    ready-made primitives: your saved ones, then source indexes
+#   design prim add <source:name|https-url> [slug]   fetch one into the library (sources: references/sources.md)
+#   design prim list | show <slug>                   saved primitives, status, type, tags / one card + files
+#   design prim lint <files...>                      colours, sizes, easings that bypass tokens.css
+#
+# Library: $DESIGN_LIBRARY (default ~/design-library). Needs the `safari` CLI and Safari's
+# Develop > "Allow JavaScript from Apple Events". Capturing brings Safari to the front for ~1 minute.
+set -e
+HERE=${0:A:h}; path=($HERE $path); LIB=${DESIGN_LIBRARY:-$HOME/design-library}
+DL() { python3 "$HERE/dl.py" "$@"; }
+mkdir -p "$LIB/sites"
+[[ -f $LIB/techniques.md ]] || cp "$HERE/../references/techniques-template.md" "$LIB/techniques.md"
+nap() { perl -e "select(undef,undef,undef,$1)"; }
+
+cmd=${1:-help}; shift || true
+case $cmd in
+  add)
+    target=$1; shift; slug=""; screens=10; export_=1; structure=0
+    while (( $# )); do case $1 in --screens) screens=$2; shift;; --no-export) export_=0;; --structure-only) structure=1; export_=0;; *) slug=$1;; esac; shift; done
+    command -v safari >/dev/null || { print "needs the safari CLI (~/.local/bin/safari)"; exit 1; }
+    host=$(print -r -- "$target" | sed -E 's#^https?://##; s#^www\.##; s#[/?].*$##')
+    slug=${slug:-${host%%.*}}; S=$LIB/sites/$slug; mkdir -p "$S/shots"
+    if ! safari tabs | grep -q -- "$host"; then
+      [[ $target == http* ]] || target="https://$target"
+      safari open "$target"; print "opening $target …"; nap 8
+    fi
+    osascript -e 'tell application "Safari" to activate'; safari show "$host" >/dev/null; nap 1
+    safari js "$host" "document.documentElement.style.scrollBehavior='auto';scrollTo({top:0,behavior:'instant'});delete window.__dlTrack;'ok'" >/dev/null; nap 1.5
+    print "1/4 measuring tokens…";  safari js "$host" "$(cat $HERE/probe.js)" > "$S/record.json"
+    python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$S/record.json" || { print "probe failed: $(head -c 300 $S/record.json)"; exit 1; }
+    vh=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['viewport'][1])" "$S/record.json")
+    ph=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['pageHeight'])" "$S/record.json")
+    max=$(( ph - vh < screens * vh ? ph - vh : screens * vh ))
+    print "2/4 sampling motion over $(( max / vh )) screens…"
+    print -n "[" > "$S/samples.json"; first=1
+    for (( y = 0; y <= max; y += (y < 3 * vh ? vh / 8 : vh / 2) )); do
+      safari js "$host" "scrollTo({top:$y,behavior:'instant'});'ok'" >/dev/null; nap $(( y < 3 * vh ? 1.2 : 0.8 ))
+      (( first )) || print -n "," >> "$S/samples.json"; first=0
+      safari js "$host" "$(cat $HERE/snap.js)" >> "$S/samples.json"
+    done; print "]" >> "$S/samples.json"
+    if (( structure )); then
+      print "3/4 screenshots skipped; scrubbing media references and page text…"; DL scrub "$S"
+    else
+      print "3/4 screenshots…"
+      wid=$(osascript -e 'tell application "Safari" to id of window 1')
+      for (( k = 0; k <= screens && k * vh <= ph; k++ )); do
+        safari js "$host" "scrollTo({top:$(( k * vh )),behavior:'instant'});'ok'" >/dev/null; nap 1.4
+        screencapture -x -o -l "$wid" "$S/shots/raw.png" && sips -Z 1200 "$S/shots/raw.png" --out "$S/shots/$(printf %02d $k).jpg" -s format jpeg >/dev/null
+      done; rm -f "$S/shots/raw.png"
+    fi
+    safari js "$host" "scrollTo({top:0,behavior:'instant'});document.documentElement.style.scrollBehavior='';'ok'" >/dev/null
+    if (( export_ )); then print "   exporting page code + storage…"; safari export "$host" "$S/export" | sed 's/^/   /'; fi
+    print "4/4 analysing…"
+    DL summary "$S"; DL motion "$S"
+    [[ -f $S/notes.md ]] || sed "s#{{slug}}#$slug#g; s#{{url}}#$target#g; s#{{date}}#$(date +%F)#g" "$HERE/../references/notes-template.md" > "$S/notes.md"
+    DL index "$LIB" >/dev/null
+    print "captured -> $S\n  summary.md  motion.md  record.json  samples.json  shots/ ($(ls $S/shots | wc -l | tr -d ' '))  notes.md (to analyse)$( [[ -d $S/export ]] && print '  export/' )"
+    ;;
+  list)   DL list "$LIB" ;;
+  show)   S=$LIB/sites/${1:?slug}; print "$S"; ls "$S"; print; cat "$S/summary.md"; print; sed -n '1,60p' "$S/notes.md" ;;
+  search) DL search "$LIB" "$@" ;;
+  mix)    DL mix "$LIB" "$@" ;;
+  open)   open "$LIB" ;;
+  prim)
+    sub=${1:-list}; shift || true
+    case $sub in
+      find|add|list) DL prim-$sub "$LIB" "$@" ;;
+      lint) DL prim-lint "$@" ;;
+      show) P=$LIB/primitives/${1:?slug}; print "$P"; ls "$P/src"; print; cat "$P/card.md" ;;
+      *)    sed -n '/design prim/,/^#$/p' "$0" | sed 's/^# \{0,1\}//' ;;
+    esac ;;
+  *)      sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//' ;;
+esac

@@ -1,0 +1,12 @@
+{
+  "name": "design-lab",
+  "description": "A personal library of website designs: capture real sites from Safari, measure their tokens and scroll motion, save open-source primitives as cards, then mix it all into new builds.",
+  "author": {
+    "name": "handfooll",
+    "url": "https://github.com/handfooll"
+  },
+  "homepage": "https://github.com/handfooll/design-lab",
+  "repository": "https://github.com/handfooll/design-lab",
+  "license": "MIT",
+  "keywords": ["design", "web-design", "safari", "design-tokens", "scroll-animation", "ui-components", "skill"]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "design-lab",
+  "owner": {
+    "name": "handfooll",
+    "url": "https://github.com/handfooll"
+  },
+  "metadata": {
+    "description": "design-lab by handfooll: steal like a designer, measure like an engineer."
+  },
+  "plugins": [
+    {
+      "name": "design-lab",
+      "source": "./",
+      "description": "A personal library of website designs: capture real sites from Safari, measure their tokens and scroll motion, save open-source primitives as cards, then mix it all into new builds.",
+      "author": {
+        "name": "handfooll"
+      },
+      "homepage": "https://github.com/handfooll/design-lab",
+      "repository": "https://github.com/handfooll/design-lab",
+      "license": "MIT",
+      "category": "design",
+      "keywords": ["design", "web-design", "safari", "design-tokens", "scroll-animation", "ui-components"]
+    }
+  ]
+}

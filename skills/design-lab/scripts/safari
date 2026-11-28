@@ -1,0 +1,115 @@
+#!/bin/zsh
+# safari — drive the running Safari from the terminal (AppleScript + "do JavaScript").
+# Needs: Safari > Settings > Advanced > "Show features for web developers",
+#        then Develop > "Allow JavaScript from Apple Events".
+#
+#   safari tabs                         list open tabs (window:tab  url  title)
+#   safari js <url-part> '<js>'         run JS in the first tab whose URL contains <url-part>, print the result
+#   safari resources <url-part>         list every URL the page loaded (scripts, css, json, fonts, images…)
+#   safari storage <url-part>           dump localStorage, sessionStorage and readable cookies as JSON
+#   safari export <url-part> <dir>      save the page HTML, inline scripts, storage.json and download every
+#                                       script/css/json/font the page loaded into <dir>
+#   safari open <url>                   open a URL in a new tab
+#   safari show <url-part>              bring that tab to the front (background tabs pause animations)
+set -e
+
+_find_and_run() { # $1 url-part, $2 js
+  osascript - "$1" "$2" <<'OSA'
+on run argv
+  set needle to item 1 of argv
+  set js to item 2 of argv
+  tell application "Safari"
+    repeat with w in windows
+      repeat with t in tabs of w
+        if (URL of t as text) contains needle then
+          return do JavaScript js in t
+        end if
+      end repeat
+    end repeat
+  end tell
+  error "no Safari tab whose URL contains: " & needle
+end run
+OSA
+}
+
+cmd=${1:-help}; shift || true
+case $cmd in
+  tabs)
+    osascript <<'OSA'
+set out to ""
+tell application "Safari"
+  set wi to 0
+  repeat with w in windows
+    set wi to wi + 1
+    set ti to 0
+    repeat with t in tabs of w
+      set ti to ti + 1
+      set out to out & wi & ":" & ti & "  " & (URL of t as text) & "  " & (name of t as text) & linefeed
+    end repeat
+  end repeat
+end tell
+return out
+OSA
+    ;;
+  js)  _find_and_run "$1" "$2" ;;
+  show)
+    osascript - "$1" <<'OSA'
+on run argv
+  tell application "Safari"
+    repeat with w in windows
+      repeat with t in tabs of w
+        if (URL of t as text) contains item 1 of argv then
+          set current tab of w to t
+          set index of w to 1
+          return "front: " & (URL of t as text)
+        end if
+      end repeat
+    end repeat
+  end tell
+end run
+OSA
+    ;;
+  open) osascript -e 'on run argv' -e 'tell application "Safari" to tell window 1 to set current tab to (make new tab with properties {URL:item 1 of argv})' -e 'end run' "$1" ;;
+  resources)
+    _find_and_run "$1" 'JSON.stringify([location.href, ...performance.getEntriesByType("resource").map(e => e.name)])' \
+      | python3 -c 'import json,sys; print("\n".join(dict.fromkeys(json.load(sys.stdin))))'
+    ;;
+  storage)
+    _find_and_run "$1" '(() => { const dump = s => Object.fromEntries(Object.keys(s).map(k => [k, s.getItem(k)])); return JSON.stringify({url: location.href, localStorage: dump(localStorage), sessionStorage: dump(sessionStorage), cookies: document.cookie}, null, 2); })()'
+    ;;
+  export)
+    needle=$1; dir=${2:?usage: safari export <url-part> <dir>}
+    mkdir -p "$dir"/{files,inline}
+    _find_and_run "$needle" 'document.documentElement.outerHTML' > "$dir/page.html"
+    "$0" storage "$needle" > "$dir/storage.json"
+    _find_and_run "$needle" 'JSON.stringify([...document.scripts].filter(s => !s.src).map(s => ({type: s.type, id: s.id, text: s.textContent})))' > "$dir/inline/scripts.json"
+    _find_and_run "$needle" 'JSON.stringify([...document.querySelectorAll("style")].map(s => s.textContent))' > "$dir/inline/styles.json"
+    "$0" resources "$needle" > "$dir/resources.txt"
+    # every stylesheet the browser parsed, as text (same-origin sheets; works even behind bot walls)
+    _find_and_run "$needle" '[...document.styleSheets].map(sh => { try { return "/* " + (sh.href || "inline <style>") + " */\n" + [...sh.cssRules].map(r => r.cssText).join("\n"); } catch (e) { return "/* " + sh.href + " (cross-origin, not readable) */"; } }).join("\n\n")' > "$dir/inline/cssom.css"
+    # download scripts, styles, data and fonts (not images/video) the page actually loaded
+    _is_wall() { grep -qE 'challenge-error-text|<title>Just a moment|cf-chl-|cf_chl_' "$1" 2>/dev/null; }
+    blocked=()
+    for u in ${(f)"$(grep -E '\.(js|mjs|css|json|woff2?|ttf|otf)(\?|$)|/_next/data/|\.webmanifest' "$dir/resources.txt")"}; do
+      f="$dir/files/$(print -r -- "$u" | sed -E 's#^https?://##; s#[?#].*$##; s#/$#/index#')"
+      mkdir -p "${f:h}"
+      if curl -sL --max-time 30 -A 'Mozilla/5.0 (Macintosh) Safari/605' -o "$f" "$u" && ! _is_wall "$f"; then print -r -- "ok  $u"
+      elif [[ $u =~ '\.(js|mjs|css|json)(\?|$)|/_next/data/' ]]; then blocked+=("$u"); print -r -- "WALL $u"
+      else print -r -- "ERR $u"; fi
+    done > "$dir/download.log"
+    blocked=(${(f)"$(grep '^WALL ' "$dir/download.log" | cut -c6-)"})
+    if (( ${#blocked} )); then
+      # bot wall (e.g. Cloudflare) blocked curl: fetch the text files from inside the page, with Safari's cleared session
+      urls=$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1:]))' "${blocked[@]}")
+      _find_and_run "$needle" "(() => { window.__dlx = {}; const urls = $urls; urls.forEach(u => fetch(u, {credentials: 'include'}).then(r => r.ok ? r.text() : null).catch(() => null).then(t => { window.__dlx[u] = t; })); return 'started'; })()" >/dev/null
+      for i in {1..40}; do (( $(_find_and_run "$needle" 'String(Object.keys(window.__dlx || {}).length)') >= ${#blocked} )) && break; sleep 1; done
+      for u in "${blocked[@]}"; do
+        f="$dir/files/$(print -r -- "$u" | sed -E 's#^https?://##; s#[?#].*$##; s#/$#/index#')"
+        _find_and_run "$needle" "(() => { const t = (window.__dlx || {})[$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1]))' "$u")]; return t == null ? '__DLX_FAIL__' : t; })()" > "$f"
+        if grep -q '^__DLX_FAIL__$' "$f" || _is_wall "$f"; then sed -i '' "s#^WALL $u\$#ERR $u (bot wall)#" "$dir/download.log"; else sed -i '' "s#^WALL $u\$#ok  $u (via page)#" "$dir/download.log"; fi
+      done
+    fi
+    print "page.html, storage.json, inline/ (+ cssom.css), resources.txt ($(wc -l < "$dir/resources.txt" | tr -d ' ') urls), files/ ($(grep -c '^ok' "$dir/download.log") downloaded, $(grep -c 'via page' "$dir/download.log") of them through the page, $(grep -c '^ERR' "$dir/download.log") failed) -> $dir"
+    ;;
+  *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//' ;;
+esac

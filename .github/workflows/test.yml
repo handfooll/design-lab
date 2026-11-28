@@ -1,0 +1,28 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  selftest:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: python self-test (easing fit, pin detection, primitive parsing, token lint)
+        run: python3 skills/design-lab/scripts/dl.py selftest
+      - name: shell scripts parse
+        run: zsh -n skills/design-lab/scripts/design && zsh -n skills/design-lab/scripts/safari
+      - name: injected js parses
+        run: node --check skills/design-lab/scripts/probe.js && node --check skills/design-lab/scripts/snap.js
+      - name: manifests are valid json, names match, no pinned version (every commit ships)
+        run: |
+          python3 - <<'PY'
+          import json
+          p = json.load(open('.claude-plugin/plugin.json'))
+          m = json.load(open('.claude-plugin/marketplace.json'))
+          e = m['plugins'][0]
+          assert p['name'] == e['name'] == m['name'] == 'design-lab', 'names drifted'
+          assert 'version' not in p and 'version' not in e, 'a pinned version would stop updates reaching users'
+          print('manifests ok')
+          PY

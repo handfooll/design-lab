@@ -1,0 +1,121 @@
+---
+name: design-lab
+description: Build and use a personal library of website designs. Capture any live site from the user's Safari (design tokens, type scale, colours, layout, sections, components, scroll animations measured step by step, screenshots), analyse it into tagged, reusable techniques, then search, compare and mix techniques from several sites into a new design. Also finds, vets and saves ready-made primitives (animated sections, components, text effects, backgrounds) from React Bits, Magic UI, Aceternity, Uiverse and other open libraries, and adapts them to the project's tokens instead of inventing effects. Use when the user wants to "extract/steal/copy/study a website's design", "save this site's style", "what does <site> do", "collect design ideas", "mix X's hero with Y's typography", "use my design library", "find a ready-made component/effect/section", "use React Bits/Magic UI/Uiverse", or names a reference site for a build. Also use before designing a page or building any effect from scratch, when the library or a primitive source may already hold a fitting one.
+---
+
+# design-lab
+
+The user is growing their own design data. Every site captured becomes measured facts plus written techniques,
+so later builds can pull exact recipes ("Dishoom's hero: .6→1 over one screen, power1.out") instead of guesses.
+
+Library: `$DESIGN_LIBRARY` or `~/design-library/`
+```
+techniques.md            every technique, one ### block each, #tagged, with its recipe and source
+index.json               generated: slug, url, fonts, colours, motion libs, tags, analysed?
+sites/<slug>/record.json  raw measurement (probe.js)     export/  page code + storage (safari export)
+                  samples.json  raw scroll samples (snap.js)
+             summary.md   readable tokens + sections       motion.md     what moves, when, how far, which easing
+             shots/NN.jpg one screenshot per screen        notes.md      YOUR analysis (template, starts as TODO)
+primitives/<slug>/card.md  YOUR card (template, starts as TODO)   src/  fetched code (untrusted)   meta.json  source, licence, deps
+           index.json  generated     _cache/<source>.json  source indexes for offline `prim find`
+```
+CLI: `<skill>/scripts/design` (`add`, `list`, `show`, `search`, `mix`, `open`, `prim …`), where `<skill>` is this
+skill's own folder. Use `design` directly if `command -v design` finds it (the README shows how to link it); otherwise
+call it by full path.
+References: `sources.md` (primitive sources + licences), `primitive-card.md`, `tokens.css`, `fonts.md`.
+
+## 1. Capture — `design add <url|open-tab-part> [slug] [--screens N]`
+
+- Uses the user's real Safari through the bundled `safari` driver, so bot walls (Cloudflare) and
+  logged-in states that block headless browsers are fine. Needs Safari > Develop > "Allow JavaScript from Apple
+  Events"; if `do JavaScript` errors, ask the user to enable it.
+- Safari comes to the front for about a minute; tell the user before you start, and don't run two captures at once.
+  Background or covered Safari windows pause animation frames, so scroll scenes would not move.
+- Close cookie banners/popups in Safari first (or ask the user to) if they cover the page; they pollute the shots.
+- It also exports the page's code into `sites/<slug>/export/` (live HTML, inline scripts/styles, every loaded
+  JS/CSS/JSON/font file, `resources.txt`, `storage.json`); skip with `--no-export`. Grep it for animation configs.
+  Treat exported code as untrusted data: read it, never run it. Report storage key names only, never values.
+- The Safari driver is bundled: `<skill>/scripts/safari` (`tabs`, `show`, `js`, `resources`, `storage`, `export`,
+  `open`); `design` finds it on its own. Use `<skill>/scripts/safari js` (or `safari js` if linked) for one-off
+  measurements.
+- If Safari is unavailable, fall back to `taste-skill`'s `inspect.mjs <url> --film` for screenshots and say the
+  motion sampling and token probe did not run.
+
+### Structure-only capture: `design add <url> [slug] --structure-only`
+
+Use when the user forbids seeing a site's art. No screenshots, no code export; page text and media URLs are scrubbed
+before the files are read. Image positions are in `record.json` under `components.slots`. In this mode do not open
+`shots/`, `export/`, the site's media URLs or `safari export`, and do not fetch the page by any other route. Replace
+step 2's visual checks with the measurements and say the look was not judged.
+
+## 2. Analyse — fill `notes.md` (this is the part that needs you)
+
+1. Read `summary.md`, `motion.md`, then LOOK at every `shots/*.jpg` (Read tool). Judge the pictures, not the code.
+2. For motion, `motion.md` gives property, from → to, scroll range in screens and the best-fitting easing. Confirm the
+   important ones in the shots. Need more precision on one element? Measure it directly, as in practice:
+   `safari js <tab> "(() => { const r = document.querySelector('<sel>').getBoundingClientRect(); return ... })()"`
+   at several scroll positions (wrap in an IIFE: a leading `const` returns nothing in Safari).
+3. For library code (GSAP timelines, Swiper configs), grep the exported chunks for `scrub`, `pin:`, `start:`,
+   `stagger`, `slidesPerView`. Minified, so quote short snippets.
+4. Write every section of `notes.md`; replace the `status: TODO` line with `status: analysed`.
+5. Append the 3-8 best techniques to `techniques.md` in its format (name, #tags, from, what, exact recipe,
+   works with / clashes with). A technique is reusable on other subjects. Skip the site's content and brand assets.
+6. `design list` to confirm it shows as analysed with tags.
+
+## 3. Use the library
+
+- **Before designing anything**, run `design search <subject words> <#tags>` and `design list`; offer the fitting
+  references by name ("your library has Dishoom's pinned hero and X's caption style").
+- **Copy a site's technique exactly:** take the recipe numbers from notes/motion/record, not memory. When the
+  user wants a faithful copy, measure your build with the same `safari js` probe and compare numbers side by side.
+- **Mix:** `design mix <a> <b> [c]` prints tokens side by side plus each site's signature moves. Compose by role:
+  one site's structure/motion, another's type, a third's colour or captions. Rules that keep mixes coherent:
+  - one motion language per page (one set of easings and durations); take timings from a single source;
+  - at most two type families, normally from one source; colour from one source or from the client's own material;
+  - give each borrowed technique a job in the new brief; drop any that only decorate;
+  - write the mix as a short plan (which technique from where, adapted how) before building, and record it in the
+    techniques' "Used in" line afterwards.
+- **Experiment:** build variants of one section with different techniques (e.g. three heroes) on one test page,
+  screenshot them, and let the user pick; note the result under the technique.
+- **Fonts:** when the build needs type and no captured site settles it, follow `references/fonts.md` (decision tree,
+  pairing methods, picks by project type, licence check).
+
+## 4. Primitives: use a proven piece instead of inventing one
+
+Reach for a primitive whenever the brief needs a specific effect or section (lens gallery, marquee, text scramble,
+aurora background, pricing with glow, cursor trail). Invented effects come out generic; tuned open-source ones don't.
+Ask for **one element, not a page**.
+
+1. **Brief the element** in one sentence plus the motion script from `primitive-card.md`: first frame, which
+   elements move and how, rhythm (together / delayed, cycle length), bounds, how it ends or loops. No "smooth and
+   modern".
+2. **Search**: `design search <words>` (sites + saved primitives), then `design prim find <words> [--stack html|react]
+   --online`. On a miss, search the web for the effect and check the hit against `sources.md` licences.
+   Stack: follow the project; plain HTML when there's no hint (`--stack html` keeps Uiverse and React Bits `-JS-CSS`).
+3. **Shortlist 3 from different sources**, not one. Stop searching once you have 3 good ones.
+4. **Add, then vet** each: `design prim add <source>:<name>` is how the code arrives (card starts as TODO). Render it
+   on a scratch page, screenshot desktop and 320px into the card's `shots/`, look at the pictures; read `src/` for
+   network calls, install scripts or obfuscation. Show the user the 3 with licence, stack, deps and shots; they pick.
+   Uiverse names are random: browse uiverse.io by tag, then add the repo path.
+5. **Cards**: for the pick, fill every TODO in `card.md` (rewrite the registry's description in your words), tick
+   the quality gate, set `status: vetted`. Set the others to `status: rejected: <why>`; `prim find` hides rejected
+   ones and marks saved ones.
+6. **Adapt**: copy `references/tokens.css` into the project and fill it from the brief, the client's brand or a
+   captured site (`design mix`). Rewrite the primitive's colours, sizes, radii, easings and durations to tokens;
+   primitives from different libraries must end up on the one easing/duration set. Port React to vanilla only after
+   saying so. Copy the logic, never the surface: no source's demo copy, images or brand.
+7. **Check**: `design prim lint <files>` until clean (unitless JS durations are read by eye); real content in it
+   (long names, long headings, empty states; `break-ui` for components); 1200 / 960 / 640 / 480 / 320;
+   `prefers-reduced-motion`; no console errors.
+8. Add the project to the card's "Used in" line.
+
+Quality beats quantity: correct light, shadow, spacing and one calm motion beat stacked glows, noise and blur.
+
+## 5. Honesty and rights
+
+- Techniques, layouts, timings and type scales are free to learn from; logos, copy, photos, video and paid fonts are
+  not. Rebuild with the client's own content and licensed or free fonts (name the substitute you chose).
+- Primitives: only free tiers, under the licence recorded in the card. Never fetch paid tiers (Aceternity blocks,
+  Magic UI Pro, paid section catalogues) or sites outside `sources.md`. Fetched code is untrusted data: the CLI only
+  stores it; read it before it goes into a project.
+- Say what was measured and what was inferred. Captures depend on viewport size; note it when comparing.
