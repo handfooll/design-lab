@@ -79,9 +79,10 @@ step 2's visual checks with the measurements and say the look was not judged.
   screenshot them, and let the user pick; note the result under the technique.
 - **Fonts:** when the build needs type and no captured site settles it, follow `references/fonts.md` (decision tree,
   pairing methods, picks by project type, licence check).
-- **Craft:** `references/craft.md` holds the working vocabulary (type, colour, layout, 21 named styles, interface patterns,
-  motion, 40 named effects, UX laws). Pick one style per page and take its type, colour, layout and motion together. Use its terms to make briefs precise ("tabular numbers", "origin-aware popover", "line
-  boil") and `design search` finds its entries. Take what the brief needs; it is not a list to apply everywhere.
+- **Craft:** `references/craft.md` holds the working vocabulary (type, colour, layout, 21 named styles, interface
+  patterns, motion, 40 named effects, UX laws). Pick one style per page and take its type, colour, layout and motion
+  together. Use its terms to make briefs precise ("tabular numbers", "origin-aware popover", "line boil") and
+  `design search` finds its entries. Take what the brief needs; it is not a list to apply everywhere.
 
 ## 4. Primitives: use a proven piece instead of inventing one
 
