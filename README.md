@@ -22,8 +22,8 @@ tuned for months, adapted to your project's tokens, not invented on the spot.
 
 **Analyse** it into `notes.md` and a shared `techniques.md`, every technique tagged and with exact values.
 
-**Mix** sites: `design mix dishoom white-desert` prints their tokens side by side with each one's signature moves, and the
-skill keeps mixes sane (one motion language per page, two type families max, colour from one source).
+**Mix** sites: `design mix dishoom white-desert` prints their tokens side by side with each one's signature moves, and
+the skill keeps mixes sane (one motion language per page, two type families max, colour from one source).
 
 **Primitives**: `design prim find marquee --online`
 ```
@@ -35,15 +35,20 @@ skill keeps mixes sane (one motion language per page, two type families max, col
   ...
 ```
 Searches about 3,100 components across React Bits, Magic UI, Aceternity, Animate UI, Cult UI, Kokonut UI, Motion
-Primitives and Uiverse, plus Canvas UI (WebGL effects on real HTML, each in several builds) and GL Transitions (467
-shader transitions). `prim add` saves one into the library as a card (effect, licence, stack, motion script,
-quality gate), `prim lint` flags every colour, size or easing in your code that skips the project's tokens.
+Primitives and Uiverse, plus Vanta (three.js backgrounds), Canvas UI (WebGL effects on real HTML, each in several
+builds) and GL Transitions (467 shader transitions). `prim add` saves one into the library as a card (effect, licence,
+stack, motion script, quality gate), `prim lint` flags every colour, size or easing in your code that skips the project's tokens.
 
 **Craft reference**: `references/craft.md`, 219 short entries, most with real numbers: line height and tracking by size,
 OKLCH ramps and a measured accent rule, control heights, layered shadows, timing recipes for modals, popovers and
 toasts, 21 named styles (Swiss, editorial, neo-brutalism, bento, dark luxury and so on), 54 named effects with how to
 build each on the web, 21 UX laws turned into questions, and a dated list of the tells that make a page look generated.
 `design search tabular` or `design search "view transition"` finds them next to your own sites.
+
+**Motion stack**: `references/motion-stack.md` loads GSAP, Lenis and Vanta from pinned CDN versions, turns the
+project's easing tokens into GSAP eases, syncs smooth scroll with ScrollTrigger, and has recipes for pinned scenes,
+split-text reveals, horizontal sections, Flip layout changes, SVG drawing and live 3D backgrounds, all off under
+reduced motion.
 
 **Review**: write a five-line direction before building, then review the finished page the same way every time: one
 verdict (blocked, approve with changes, ship it), a table of fixes by severity with exact before and after values, and

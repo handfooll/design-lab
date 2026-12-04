@@ -22,7 +22,8 @@ primitives/<slug>/card.md  YOUR card (template, starts as TODO)   src/  fetched 
 CLI: `<skill>/scripts/design` (`add`, `list`, `show`, `search`, `mix`, `open`, `prim …`), where `<skill>` is this
 skill's own folder. Use `design` directly if `command -v design` finds it (the README shows how to link it); otherwise
 call it by full path.
-References: `sources.md` (primitive sources + licences), `primitive-card.md`, `tokens.css`, `fonts.md`, `craft.md`.
+References: `sources.md` (primitive sources + licences), `primitive-card.md`, `tokens.css`, `fonts.md`, `craft.md`,
+`motion-stack.md` (GSAP, Lenis and Vanta: loading, tokens, scroll recipes).
 
 ## 0. A whole site from one prompt
 
@@ -41,7 +42,8 @@ When the user asks to design or build a website ("make a site for my bakery"), r
    page, pointer devices only, a still image on touch and under reduced motion.
 6. **Primitives:** for each named effect, take the craft.md "Ready-made" line, then `design prim show` or
    `design prim add`; vetted cards first, a reviewed card gets its render check now (§4 steps 4 to 6).
-7. **Build:** fill `tokens.css` first, then the sections, with every state (empty, error, loading, long text).
+7. **Build:** fill `tokens.css` first, then the sections, with every state (empty, error, loading, long text). Motion
+   in CSS by default; scroll scenes, split text, smooth scroll or a live 3D background follow `motion-stack.md`.
 8. **Review** (§5) and §4 step 7's checks, screenshots at 390 and 1280, then hand over with the verdict and a short
    list of what was used: sites, primitives and their licences.
 

@@ -45,8 +45,9 @@ jobs:
               for link in re.findall(r'\]\(([^)#\s]+)', open(f).read()):
                   if '://' in link or link.startswith('mailto:'): continue
                   assert os.path.exists(os.path.join(os.path.dirname(f), link)), f'{f}: broken link {link}'
-          blocks = re.split(r'\n(?=#{2,3} )', open(f'{d}/references/craft.md').read())
-          long = [b.split('\n')[0] for b in blocks if len(b) > 600]
-          assert not long, f'craft.md blocks over 600 chars get cut in design search: {long}'
+          for f in ('craft.md', 'motion-stack.md'):  # design search shows 600 chars per block
+              blocks = re.split(r'\n(?=#{2,3} )', open(f'{d}/references/{f}').read())
+              long = [b.split('\n')[0] for b in blocks if len(b) > 900 or (f == 'craft.md' and len(b) > 600)]
+              assert not long, f'{f}: blocks too long for design search: {long}'
           print('skill lint ok')
           PY

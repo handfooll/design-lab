@@ -1,11 +1,12 @@
 # Craft reference
 
 Contents: Type, Colour, Layout and spacing, Depth and surfaces, Styles (21), Interface patterns, Motion, Effects
-vocabulary (54), UX laws as review questions (21), Direction and review, Slop tells.
+vocabulary (55), UX laws as review questions (21), Direction and review, Slop tells.
 
 Working vocabulary and rules of thumb with real numbers. "Ready-made" lines name a `design prim add` target for the
-effect. Use it to name things precisely in a brief, to name an effect before looking for a primitive, and as a check on
-a finished screen. None of it applies to every build: take what the brief needs.
+effect; "Chrome only" ones need an experimental browser feature. Use it to name things precisely in a brief, to name an
+effect before looking for a primitive, and as a check on a finished screen. None of it applies to every build: take what
+the brief needs.
 
 ## Type
 
@@ -41,8 +42,8 @@ top of the next column. Build: `text-wrap: balance` on headings and captions (on
 in Chromium, 10 in Firefox), `text-wrap: pretty` on body text (slower, use where it shows), `&nbsp;` as a fallback.
 
 ### Tabular numbers
-Digits of equal width, so prices in a column, timers and counters don't jiggle. Build: `font-variant-numeric:
-tabular-nums` (the font must have them). Keep proportional figures in running text.
+Digits of equal width, so prices in a column, timers and counters don't jiggle. Build:
+`font-variant-numeric: tabular-nums` (the font must have them). Keep proportional figures in running text.
 
 ### Line height by size
 Line height falls as size rises: the biggest heading about 1.1, smaller headings stepping toward 1.3, body and labels
@@ -73,9 +74,9 @@ A colour space where equal steps in lightness look equal, unlike HSL. Build: `ok
 at a fixed hue, and lower C at the very light and very dark ends, which can't hold much chroma.
 
 ### Gradients that go grey in the middle
-CSS mixes gradients in sRGB by default, so blue to yellow passes through mud. Build: `linear-gradient(in oklch, #2563eb,
-#facc15)` keeps the colour (it goes round through teal); add `longer hue` to go the other way round the wheel; `in
-oklab` for a straight but clean mix.
+CSS mixes gradients in sRGB by default, so blue to yellow passes through mud. Build:
+`linear-gradient(in oklch, #2563eb, #facc15)` keeps the colour (it goes round through teal); add `longer hue` to go the
+other way round the wheel; `in oklab` for a straight but clean mix.
 
 ### Tinted neutral
 Greys with a trace of the brand hue instead of pure grey, so the page feels of one piece. Build:
@@ -232,15 +233,16 @@ images don't melt into a white page. One depth cue per surface: shadow, border o
 
 ### Glass that stays readable
 `backdrop-filter: blur(16px) saturate(1.8)` plus the `-webkit-` copy for older Safari, over a 40 to 70% fill, a 1px
-light inner border, and a solid fallback under `@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter:
-blur(1px)))`. Check text contrast against the busiest part of what shows through.
+light inner border, and a solid fallback under
+`@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))`. Check text contrast against the
+busiest part of what shows through.
 
 ### Liquid glass
 A thicker, curved glass that bends what is behind it. Over live controls use only a frost: radius about 23% of the
 tile's shorter side, near-clear white fill (about 6%), blur about 4% of the side, a 1px white inner rim, two soft inner
 highlights and two outer shadows. Real refraction (WebGL that redraws the scene and shifts pixels along the rim)
 is for decoration only, never over text people need to read.
-Ready-made: `canvasui:glass-vanilla`, `canvasui:frost-vanilla`.
+Ready-made: `canvasui:glass-vanilla` (Chrome only), `canvasui:frost-vanilla` (Chrome only).
 
 ### Cross-fade without a dip
 Fading two stacked layers at once shows the background through the middle. Fade only the top layer, or use
@@ -455,8 +457,8 @@ Say what is empty, one line on why, one button. The button depends on the cause:
 one; a filter found nothing → clear the filter; all done → what's next; no access or failed to load → ask or retry.
 
 ### Landing page button
-The hero's only filled button. Font about 1.7× normal, padding and radius in em (`padding: .5em 1em; border-radius:
-.5em`) so they scale with it. The secondary action stays small and quiet. The label fits on one line at 375px.
+The hero's only filled button. Font about 1.7× normal, padding and radius in em
+(`padding: .5em 1em; border-radius: .5em`) so they scale with it. The secondary action stays small and quiet. The label fits on one line at 375px.
 
 ### Few choices
 Up to five options: radios or a segmented control, not a dropdown that hides them. Show up to five recent items or
@@ -596,6 +598,16 @@ Separate a photo into near and far layers (a depth map or cut-outs). Shift about
 on a phone); near parts zoom a little around the subject's base. Added layers (clouds, sky) drift 2 to 5% the other way
 and overscan with `inset: -6%`. Interface type never moves.
 
+### Smooth scroll
+Wheel scrolling that glides to a stop instead of jumping in steps. It gives scroll scenes weight. Build: Lenis with lerp
+0.08 to 0.12, wired to ScrollTrigger (`motion-stack.md`). Touch keeps native scrolling. Never in app screens, long forms
+or nested scroll areas, and off under reduced motion.
+
+### Pinned scroll scene
+A section holds still while its content animates over 100 to 200% of a screen of scrolling, then lets go. Build: GSAP
+ScrollTrigger with `pin` and `scrub` (`motion-stack.md`), or `position: sticky` plus a scroll-driven animation for
+simple cases. At most two or three per page.
+
 ## Effects vocabulary
 
 Name the effect, then search for it. "Heavy" means canvas or WebGL: check phones, battery and reduced motion.
@@ -603,7 +615,7 @@ Name the effect, then search for it. "Heavy" means canvas or WebGL: check phones
 ### Shatter
 The picture breaks into shards that fly apart. Build: WebGL or canvas triangles; a few `clip-path` pieces for a light
 version. Heavy.
-Ready-made: `canvasui:shatter-vanilla`.
+Ready-made: `canvasui:shatter-vanilla` (Chrome only); elsewhere a GL transition over a screenshot of the section.
 
 ### Exploded view
 An object's parts separate along their axes to show how it's put together. Build: stacked layers moved with transforms
@@ -617,16 +629,16 @@ Ready-made: `reactbits:DecryptedText-JS-CSS`, `reactbits:ScrambledText-JS-CSS`.
 ### Pixelate
 The image breaks into big blocks and back. Build: draw to a small canvas and scale it up with
 `image-rendering: pixelated`, or a shader.
-Ready-made: `canvasui:retro-dither-vanilla`, `reactbits:HalftoneReveal-JS-CSS`.
+Ready-made: `reactbits:HalftoneReveal-JS-CSS`, `canvasui:retro-dither-vanilla` (Chrome only).
 
 ### Page curl
 A corner lifts and the page turns like paper. Build: WebGL or a page-flip library; a plain 3D `rotateY` for a flat flip.
 Heavy.
-Ready-made: `canvasui:peel-vanilla`, `gltransitions:transitions/BookFlip.glsl`.
+Ready-made: `gltransitions:transitions/BookFlip.glsl`, `canvasui:peel-vanilla` (Chrome only).
 
 ### Wave text
-Letters rise and fall one after another. Build: split into spans, one keyframe, `animation-delay: calc(var(--i) *
-50ms)`.
+Letters rise and fall one after another. Build: split into spans, one keyframe,
+`animation-delay: calc(var(--i) * 50ms)`.
 
 ### Cube transition
 Two scenes are faces of a turning cube. Build: `perspective` on the parent, `transform-style: preserve-3d`, faces
@@ -669,8 +681,8 @@ second.
 A small, restless jitter. Build: short keyframes with a few small rotate and translate values, or JS noise.
 
 ### Ping-pong loop
-Plays forward, then backward, forever. Build: `animation-direction: alternate` with `animation-iteration-count:
-infinite`.
+Plays forward, then backward, forever. Build: `animation-direction: alternate` with
+`animation-iteration-count: infinite`.
 
 ### Line boil
 Hand-drawn lines that shimmer from frame to frame. Build: SVG `feTurbulence` + `feDisplacementMap`, switching between
@@ -686,12 +698,12 @@ around its `transform-origin` on scroll, swap the scene once it fills the screen
 Ready-made: `gltransitions:transitions/Tunnel.glsl`.
 
 ### Pop-in
-Bounces into view instead of just appearing. Build: scale 0.9 → 1 on an overshoot curve, `cubic-bezier(0.34, 1.56, 0.64,
-1)`, or a spring.
+Bounces into view instead of just appearing. Build: scale 0.9 → 1 on an overshoot curve,
+`cubic-bezier(0.34, 1.56, 0.64, 1)`, or a spring.
 
 ### Liquid transition
 Liquid floods the screen and becomes the next scene. Build: an SVG path morph or blob mask, or a shader. Heavy.
-Ready-made: `canvasui:displacement-vanilla`, `reactbits:GridDistortion-JS-CSS`.
+Ready-made: `reactbits:GridDistortion-JS-CSS`, `canvasui:displacement-vanilla` (Chrome only).
 
 ### Count-up
 A number runs up fast and slows into its final value. Build: `requestAnimationFrame` with ease-out, tabular numbers,
@@ -708,9 +720,11 @@ The next scene opens inside a growing shape. Build: animate `clip-path: circle()
 ### Kinetic typography
 The words themselves move, scale and rearrange in rhythm. Build: split text into lines or words and run a timeline
 (WAAPI or GSAP).
+Ready-made: GSAP SplitText (`motion-stack.md`).
 
 ### Shape morph
 One shape melts into another. Build: interpolate an SVG path `d` (same number of points), or `clip-path: path()`.
+Ready-made: GSAP MorphSVG (`motion-stack.md`).
 
 ### Parallax
 Near layers move faster than far ones. Build: `animation-timeline: view()` with different translate amounts per layer.
@@ -750,6 +764,7 @@ Ready-made: `reactbits:GooeyNav-JS-CSS`.
 
 ### Line draw
 A line draws itself on. Build: SVG with `pathLength="1"`, `stroke-dasharray: 1`, animate `stroke-dashoffset` 1 → 0.
+Ready-made: GSAP DrawSVG (`motion-stack.md`).
 
 ### Overshoot
 Goes a little past the target, then settles back. Build: `cubic-bezier(0.34, 1.56, 0.64, 1)` or a spring. Small amounts
@@ -785,7 +800,7 @@ Ready-made: `reactbits:GridMotion-JS-CSS` (tile wall; the lift itself is hand-bu
 ### Warped grid
 A wireframe grid that bends like a gravity well around the pointer or a point in the hero, often pulsing. Build: canvas
 or SVG lines whose points are pulled toward the centre with an inverse-square falloff, or a vertex shader on a plane.
-Ready-made: `canvasui:grid-vanilla`, `reactbits:GridDistortion-JS-CSS`.
+Ready-made: `reactbits:GridDistortion-JS-CSS`, `canvasui:grid-vanilla` (Chrome only).
 
 ### Dot matrix reveal
 The hero starts as a grid of glowing dots that sharpens into the real image. Build: canvas dots sized by the image's
@@ -795,12 +810,12 @@ Ready-made: `reactbits:DotField-JS-CSS`, `reactbits:HalftoneReveal-JS-CSS`.
 ### Liquid cursor reveal
 The pointer paints a liquid trail that uncovers a second image. Build: a fluid simulation (or SVG turbulence and
 displacement) used as the mask of the top layer. Heavy: mouse devices only, a still image on touch.
-Ready-made: `canvasui:liquid-vanilla`, `reactbits:LiquidEther-JS-CSS`.
+Ready-made: `reactbits:LiquidEther-JS-CSS`, `canvasui:liquid-vanilla` (Chrome only).
 
 ### Particle disintegration
 An element or image breaks into particles that drift away, or assemble from them. Build: draw it to a canvas, sample
 pixels into WebGL points, push them with curl noise and fade. Two position sets mixed in the shader give a morph.
-Ready-made: `canvasui:particle-reveal-vanilla`, `canvasui:particle-object-vanilla`.
+Ready-made: `canvasui:particle-object-vanilla`, `canvasui:particle-reveal-vanilla` (Chrome only).
 
 ### Rift
 A section collapses into a thin crack of pixels that tears open into the next one. Build: a full-screen shader between
@@ -828,6 +843,11 @@ to 30%, gone by 70%), with a soft hole around the headline so it stays readable.
 ### Text around shapes
 Body or display text that flows around an image or a moving object. Build: `shape-outside` on a float for static
 shapes; a text measurement library re-laying lines each frame when the shape moves.
+
+### Live 3D background
+A slow three.js scene behind the hero: fog, waves, a net of points, birds, clouds, a globe. Ready-made: Vanta
+(`vanta:dist/vanta.fog.min.js` and its siblings; `motion-stack.md`), React Bits `Prism-JS-CSS`. One per page, colours
+from the tokens, a still image under reduced motion and on low-power phones.
 
 ## UX laws as review questions
 
