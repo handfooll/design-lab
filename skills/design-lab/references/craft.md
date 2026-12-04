@@ -3,11 +3,9 @@
 Contents: Type, Colour, Layout and spacing, Depth and surfaces, Styles (21), Interface patterns, Motion, Effects
 vocabulary (54), UX laws as review questions (21), Direction and review, Slop tells.
 
-Working vocabulary and rules of thumb with real numbers. Use it to name things precisely in a brief, to name an effect
-before looking for a primitive, and as a check on a finished screen. None of it applies to every build: take what the
-brief needs.
-
-Every entry is one small block, so `design search <word>` lands on it next to your sites and techniques.
+Working vocabulary and rules of thumb with real numbers. "Ready-made" lines name a `design prim add` target for the
+effect. Use it to name things precisely in a brief, to name an effect before looking for a primitive, and as a check on
+a finished screen. None of it applies to every build: take what the brief needs.
 
 ## Type
 
@@ -242,6 +240,7 @@ A thicker, curved glass that bends what is behind it. Over live controls use onl
 tile's shorter side, near-clear white fill (about 6%), blur about 4% of the side, a 1px white inner rim, two soft inner
 highlights and two outer shadows. Real refraction (WebGL that redraws the scene and shifts pixels along the rim)
 is for decoration only, never over text people need to read.
+Ready-made: `canvasui:glass-vanilla`, `canvasui:frost-vanilla`.
 
 ### Cross-fade without a dip
 Fading two stacked layers at once shows the background through the middle. Fade only the top layer, or use
@@ -360,6 +359,7 @@ precise. Fits: developer products, AI tools. Effects: typewriter, text scramble,
 Soft blurred colour blobs drifting behind content, often on dark. Type: clean sans, high contrast over the glow.
 Motion: very slow drifting background, everything else calm. Fits: SaaS, AI, fintech landing pages. Effects: aurora
 background, particles (light), light sweep.
+Ready-made: `reactbits:Prism-JS-CSS`.
 
 ### Scandinavian soft
 Type: rounded or humanist sans, sentence case. Colour: warm whites, birch, pale blue or sage, one deeper tone. Layout:
@@ -603,6 +603,7 @@ Name the effect, then search for it. "Heavy" means canvas or WebGL: check phones
 ### Shatter
 The picture breaks into shards that fly apart. Build: WebGL or canvas triangles; a few `clip-path` pieces for a light
 version. Heavy.
+Ready-made: `canvasui:shatter-vanilla`.
 
 ### Exploded view
 An object's parts separate along their axes to show how it's put together. Build: stacked layers moved with transforms
@@ -611,14 +612,17 @@ on a scroll-driven timeline.
 ### Text scramble
 Letters cycle through random characters before settling on the real text. Build: JS swapping characters per frame, a
 monospace or tabular font to stop jitter, the final text in `aria-label`.
+Ready-made: `reactbits:DecryptedText-JS-CSS`, `reactbits:ScrambledText-JS-CSS`.
 
 ### Pixelate
 The image breaks into big blocks and back. Build: draw to a small canvas and scale it up with
 `image-rendering: pixelated`, or a shader.
+Ready-made: `canvasui:retro-dither-vanilla`, `reactbits:HalftoneReveal-JS-CSS`.
 
 ### Page curl
 A corner lifts and the page turns like paper. Build: WebGL or a page-flip library; a plain 3D `rotateY` for a flat flip.
 Heavy.
+Ready-made: `canvasui:peel-vanilla`, `gltransitions:transitions/BookFlip.glsl`.
 
 ### Wave text
 Letters rise and fall one after another. Build: split into spans, one keyframe, `animation-delay: calc(var(--i) *
@@ -679,6 +683,7 @@ reveals.
 ### Zoom through
 The camera dives into something (a letter, a window) and comes out in the next scene. Build: scale a layer hugely
 around its `transform-origin` on scroll, swap the scene once it fills the screen.
+Ready-made: `gltransitions:transitions/Tunnel.glsl`.
 
 ### Pop-in
 Bounces into view instead of just appearing. Build: scale 0.9 → 1 on an overshoot curve, `cubic-bezier(0.34, 1.56, 0.64,
@@ -686,13 +691,16 @@ Bounces into view instead of just appearing. Build: scale 0.9 → 1 on an oversh
 
 ### Liquid transition
 Liquid floods the screen and becomes the next scene. Build: an SVG path morph or blob mask, or a shader. Heavy.
+Ready-made: `canvasui:displacement-vanilla`, `reactbits:GridDistortion-JS-CSS`.
 
 ### Count-up
 A number runs up fast and slows into its final value. Build: `requestAnimationFrame` with ease-out, tabular numbers,
 the final value already in the HTML for screen readers and no-JS.
+Ready-made: `reactbits:CountUp-JS-CSS`.
 
 ### Particles
 Tiny pieces fly out and scatter. Build: a canvas particle loop with a capped count on phones. Heavy.
+Ready-made: `magicui:particles`, `canvasui:particle-object-vanilla`.
 
 ### Mask transition
 The next scene opens inside a growing shape. Build: animate `clip-path: circle()` from the click point, or a mask size.
@@ -707,10 +715,12 @@ One shape melts into another. Build: interpolate an SVG path `d` (same number of
 ### Parallax
 Near layers move faster than far ones. Build: `animation-timeline: view()` with different translate amounts per layer.
 Keep it subtle; flatten it under reduced motion.
+Ready-made: `aceternity:hero-parallax`.
 
 ### Glitch
 The picture briefly breaks into offset slices and split colour channels. Build: copied layers with `clip-path` slices
 and `translateX` jitter on `steps()`. Keep it short and never flash more than 3 times a second.
+Ready-made: `reactbits:GlitchText-JS-CSS`.
 
 ### Burst
 Lines and dots shoot outward as something appears (a like button). Build: small spans moved out from the centre, fast
@@ -723,6 +733,7 @@ while covered.
 ### Typewriter
 Text appears one letter at a time. Build: `steps(n)` on a width in `ch` for monospace, or JS; the full text stays
 readable to screen readers.
+Ready-made: `cultui:typewriter`.
 
 ### Motion trail
 Fading copies are left behind a moving object. Build: a few clones with delayed animations and lower opacity, or a
@@ -731,9 +742,11 @@ canvas cleared with a semi-transparent fill.
 ### Flip
 Turns over like a card. Build: `rotateY(180deg)`, `backface-visibility: hidden`, `perspective` on the parent. Not to be
 confused with the FLIP layout technique (First, Last, Invert, Play: animate from the old box to the new one).
+Ready-made: `reactbits:FlipCard-JS-CSS`.
 
 ### Liquid motion (gooey)
 Shapes stretch and merge like drops. Build: an SVG filter of blur plus a high-contrast `feColorMatrix`.
+Ready-made: `reactbits:GooeyNav-JS-CSS`.
 
 ### Line draw
 A line draws itself on. Build: SVG with `pathLength="1"`, `stroke-dasharray: 1`, animate `stroke-dashoffset` 1 → 0.
@@ -745,6 +758,7 @@ for interface parts.
 ### Light sweep (shine)
 A band of light slides across a surface. Build: a skewed gradient pseudo-element translated across with
 `overflow: hidden`, or an animated `background-position`.
+Ready-made: `magicui:animated-shiny-text`, `magicui:border-beam`.
 
 ### Impact shake
 The frame shakes on a hit or an error. Build: short `translateX` keyframes of ±4 to 8px that decay, about 300 ms; one
@@ -761,38 +775,47 @@ subdivided WebGL plane whose vertices pinch toward the target as progress runs; 
 ### Cylinder carousel
 Cards on the outside of a turning drum. Build: CSS 3D, item i at `rotateY(i·360/n) translateZ(r)`, rotate the parent
 on drag or scroll, `perspective` on the stage.
+Ready-made: `reactbits:CircularGallery-JS-CSS`, `reactbits:DomeGallery-JS-CSS`.
 
 ### Shelf lift
 Items stand on a shelf; hover lifts and tilts one out, a click slides its contents out (a record from its sleeve, a
 book opening). Build: CSS 3D transforms on hover, a second flip or slide on click.
+Ready-made: `reactbits:GridMotion-JS-CSS` (tile wall; the lift itself is hand-built).
 
 ### Warped grid
 A wireframe grid that bends like a gravity well around the pointer or a point in the hero, often pulsing. Build: canvas
 or SVG lines whose points are pulled toward the centre with an inverse-square falloff, or a vertex shader on a plane.
+Ready-made: `canvasui:grid-vanilla`, `reactbits:GridDistortion-JS-CSS`.
 
 ### Dot matrix reveal
 The hero starts as a grid of glowing dots that sharpens into the real image. Build: canvas dots sized by the image's
 brightness, radius growing with progress until the image fades in underneath.
+Ready-made: `reactbits:DotField-JS-CSS`, `reactbits:HalftoneReveal-JS-CSS`.
 
 ### Liquid cursor reveal
 The pointer paints a liquid trail that uncovers a second image. Build: a fluid simulation (or SVG turbulence and
 displacement) used as the mask of the top layer. Heavy: mouse devices only, a still image on touch.
+Ready-made: `canvasui:liquid-vanilla`, `reactbits:LiquidEther-JS-CSS`.
 
 ### Particle disintegration
 An element or image breaks into particles that drift away, or assemble from them. Build: draw it to a canvas, sample
 pixels into WebGL points, push them with curl noise and fade. Two position sets mixed in the shader give a morph.
+Ready-made: `canvasui:particle-reveal-vanilla`, `canvasui:particle-object-vanilla`.
 
 ### Rift
 A section collapses into a thin crack of pixels that tears open into the next one. Build: a full-screen shader between
 two textures (a GLSL transition), driven by scroll.
+Ready-made: `gltransitions:transitions/LightningRift.glsl`, `gltransitions:transitions/OutlineTear.glsl`.
 
 ### Hyperspace tunnel
 Star streaks rushing past or a textured tube flown through. Build: points stretched along their motion in a shader, or
 a tube with scrolling UVs. Usually a page-end flourish, not a hero.
+Ready-made: `reactbits:Hyperspeed-JS-CSS`, `reactbits:LightTunnel-JS-CSS`.
 
 ### Holographic foil
 A card with rainbow foil and glare that shifts as it tilts toward the pointer. Build: layered gradients with
 `mix-blend-mode: color-dodge` / `overlay`, positions driven by pointer CSS variables, plus a 3D tilt.
+Ready-made: `reactbits:HoloCard-JS-CSS`.
 
 ### Light bloom
 A layer appears from a soft circle growing out of a light source in the picture (a lamp, the sun). Build: an animated

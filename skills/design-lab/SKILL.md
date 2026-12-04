@@ -22,7 +22,28 @@ primitives/<slug>/card.md  YOUR card (template, starts as TODO)   src/  fetched 
 CLI: `<skill>/scripts/design` (`add`, `list`, `show`, `search`, `mix`, `open`, `prim …`), where `<skill>` is this
 skill's own folder. Use `design` directly if `command -v design` finds it (the README shows how to link it); otherwise
 call it by full path.
-References: `sources.md` (primitive sources + licences), `primitive-card.md`, `tokens.css`, `fonts.md`.
+References: `sources.md` (primitive sources + licences), `primitive-card.md`, `tokens.css`, `fonts.md`, `craft.md`.
+
+## 0. A whole site from one prompt
+
+When the user asks to design or build a website ("make a site for my bakery"), run everything below in this order.
+1. **Brief.** If the prompt names the product and who it's for, ask nothing. Otherwise one round of at most three
+   questions (what it sells, real copy or assets, stack). Defaults: plain HTML, CSS and JS, one page, real copy where
+   given, placeholder copy marked as such.
+2. **Direction** (craft.md "Direction in five lines"): write it and the one-line concept. If the user asked for the
+   whole thing in one go, show it and carry on; otherwise wait for a yes.
+3. **Style:** one of craft.md's 21 styles that fits the World line; take its type, colour, layout and motion
+   together. Colour from craft.md's colour rules (measured accent, tested trios), type from `fonts.md`.
+4. **References:** `design search <subject> <style words>` and `design list`; borrow from 1 to 3 captured sites by role
+   with `design mix` (§3 rules).
+5. **Section plan:** every section top to bottom with its job, its layout and at most one named effect from craft.md.
+   One signature effect for the page, at most two supporting ones, everything else calm. Heavy WebGL effects: one per
+   page, pointer devices only, a still image on touch and under reduced motion.
+6. **Primitives:** for each named effect, take the craft.md "Ready-made" line, then `design prim show` or
+   `design prim add`; vetted cards first, a reviewed card gets its render check now (§4 steps 4 to 6).
+7. **Build:** fill `tokens.css` first, then the sections, with every state (empty, error, loading, long text).
+8. **Review** (§5) and §4 step 7's checks, screenshots at 390 and 1280, then hand over with the verdict and a short
+   list of what was used: sites, primitives and their licences.
 
 ## 1. Capture — `design add <url|open-tab-part> [slug] [--screens N]`
 
