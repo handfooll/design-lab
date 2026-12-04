@@ -1,8 +1,9 @@
 # Craft reference
 
-Working vocabulary and rules of thumb: type, colour, layout, interface patterns, motion, 40 named effects and 21 UX
-laws as review questions. Use it to name things precisely in a brief, to name an effect before looking for a primitive,
-and as a check on a finished screen. None of it applies to every build: take what the brief needs.
+Working vocabulary and rules of thumb: type, colour, layout, 21 named styles, interface patterns, motion, 40 named
+effects and 21 UX laws as review questions. Use it to name things precisely in a brief, to name an effect before
+looking for a primitive, and as a check on a finished screen. None of it applies to every build: take what the brief
+needs.
 
 Every entry is one small block, so `design search <word>` lands on it next to your sites and techniques.
 
@@ -118,9 +119,114 @@ Jump links land under a sticky header. Build: `scroll-margin-top: <header height
 People raise the system text size; the layout must follow and wrap, not clip. Sizes in rem, no fixed heights on text
 boxes, buttons grow with their label. Test at 200% zoom.
 
+## Styles
+
+A style is a bundle of choices that belong together. Pick one per page, then take type, colour, layout and motion from
+it. Each recipe: type · colour · layout · motion · where it fits · effects that suit it.
+
+### Swiss (international)
+Type: one neutral grotesque, big flush-left titles, strong size contrast. Colour: black, white, one primary. Layout:
+strict column grid, lots of white, asymmetry. Motion: almost none, crisp slides. Fits: studios, culture, data. Effects:
+text mask, blinds.
+
 ### Neo-Swiss poster
-Swiss base: a big sans-serif title, everything on a strict grid, a black-and-white photo, one loud colour. The neo layer
-on top: a grainy gradient, a foreign script used as a graphic shape, the title pushed to a huge size.
+The Swiss base (big sans title, strict grid, black-and-white photo, one loud colour) plus a neo layer: grainy gradient,
+a foreign script used as a graphic shape, the title pushed to a huge size. Fits: events, music, fashion. Effects:
+kinetic typography, variable font animation.
+
+### Editorial (magazine)
+Type: a serif display with a quiet sans for UI, italics for emphasis, drop caps or big numerals. Colour: paper white or
+cream, ink black, one muted accent. Layout: columns of varied width, pull quotes, captions under photos. Motion: slow
+fades, image reveals. Fits: restaurants, hotels, long reads. Effects: mask transition, line draw.
+
+### Quiet minimal
+Type: one family, small sizes, generous tracking on labels. Colour: tinted neutrals, low contrast surfaces, one soft
+accent. Layout: lots of space, few elements, centred or thin grid. Motion: slow ease-out fades, nothing bounces. Fits:
+cafes, wellness, craft goods, architecture. Effects: blur fade, light sweep (rare).
+
+### Brutalist
+Type: system or mono fonts, raw sizes, underlined links. Colour: browser defaults or harsh pairs (black on yellow).
+Layout: visible borders, stacked blocks, no rounding, no shadows. Motion: instant or none, hard cuts. Fits: artists,
+zines, dev tools. Effects: glitch, stop-motion, text scramble.
+
+### Neo-brutalism
+Friendly brutalism: thick black outlines, hard offset shadows (4 to 8px, no blur), flat bright fills (yellow, pink,
+mint), chunky rounded sans. Buttons press down into their shadow on click. Fits: startups, education, playful SaaS.
+Effects: pop-in, wiggle, overshoot.
+
+### Bento grid
+Type: one clean sans, a big number or headline per tile. Colour: neutral cards on a slightly darker background, one
+accent tile. Layout: a grid of rounded tiles of different sizes, each showing one feature. Motion: tiles fade up with a
+stagger, small hover lifts. Fits: product features, portfolios. Effects: count-up, spotlight card, light sweep.
+
+### Glassmorphism
+Frosted panels over a colourful background: `backdrop-filter: blur()`, a thin light border, a faint inner highlight.
+Needs a busy or gradient backdrop to show. Check text contrast on every panel. Fits: dashboards, app promos, music.
+Effects: aurora background, light sweep.
+
+### Neumorphism (soft UI)
+Elements pressed out of or into the same-coloured surface with paired light and dark shadows. Very low contrast, so
+weak for accessibility: use only for a few controls, never for text inputs or key buttons. Fits: gadgets, settings
+concepts.
+
+### Claymorphism
+Soft, puffy 3D-looking cards and icons: big radii, pastel fills, inner shadows for depth, outer soft shadow. Fits: kids,
+education, friendly apps. Effects: pop-in, overshoot, wiggle.
+
+### Dark luxury
+Type: a high-contrast serif or thin wide sans, wide tracking in caps. Colour: near-black tinted toward warm or green,
+gold or champagne accent used sparingly. Layout: big photography, slow pacing, few words. Motion: slow fades and
+image zooms (1 s and up). Fits: hotels, fine dining, jewellery, perfume. Effects: light sweep, mask transition, zoom
+through.
+
+### Organic and earthy
+Type: a soft serif or rounded sans. Colour: clay, sand, olive, oat, tinted neutrals. Layout: rounded or blob shapes,
+hand-drawn lines, textured photos. Motion: gentle, slightly slow, drifting. Fits: cafes, bakeries, farms, wellness.
+Effects: line draw, liquid motion, wave text.
+
+### Retro print (grain and risograph)
+Type: chunky display serifs or condensed grotesques. Colour: 2 to 3 spot colours that overprint, off-white paper.
+Layout: halftone photos, misregistered layers, grain over everything (SVG `feTurbulence` noise). Motion: stop-motion
+jumps, line boil. Fits: food, music, indie brands. Effects: stop-motion, line boil, pixelate.
+
+### Y2K and retro-futurism
+Type: wide or extended sans, pixel or techno display fonts. Colour: chrome gradients, iridescent blues and pinks,
+black. Layout: floating 3D objects, stars and sparkles, rounded frames. Motion: spinning, shine, loops. Fits: fashion,
+music, youth brands. Effects: light sweep, ping-pong loop, kaleidoscope.
+
+### Bauhaus and geometric
+Type: geometric sans, all caps for labels. Colour: red, yellow, blue, black on off-white. Layout: circles, squares and
+triangles as structure, strong diagonals, flat colour fields. Motion: shapes slide and rotate into place. Fits:
+culture, architecture, education. Effects: shape morph, shape transition, repeater.
+
+### Memphis and playful
+Clashing pastels and brights, squiggles, dots and zigzags scattered as decoration, geometric shapes with patterns,
+bold rounded type. Motion: bouncy, wiggly. Fits: kids, events, food delivery, playful brands. Effects: wiggle, burst,
+pop-in.
+
+### Maximalist collage
+Cut-out photos, stickers, tape, mixed fonts, layers overlapping on purpose. Still needs one clear reading order and one
+main action. Fits: fashion, music, festivals. Effects: parallax, flip, kinetic typography.
+
+### Type-led (kinetic)
+The type is the picture: huge headlines that fill the screen, few or no images, words that move on scroll. Colour:
+mono plus one accent. Fits: agencies, portfolios, launches. Effects: kinetic typography, text mask, variable font
+animation, zoom through.
+
+### Terminal and dev-tool
+Type: monospace for labels and code, a clean sans for reading. Colour: dark background, one neon accent (green, amber
+or violet), muted greys. Layout: dense, boxed, keyboard hints visible. Motion: typing, blinking cursor, fast and
+precise. Fits: developer products, AI tools. Effects: typewriter, text scramble, glitch (rare).
+
+### Gradient mesh and aurora
+Soft blurred colour blobs drifting behind content, often on dark. Type: clean sans, high contrast over the glow.
+Motion: very slow drifting background, everything else calm. Fits: SaaS, AI, fintech landing pages. Effects: aurora
+background, particles (light), light sweep.
+
+### Scandinavian soft
+Type: rounded or humanist sans, sentence case. Colour: warm whites, birch, pale blue or sage, one deeper tone. Layout:
+roomy, card-based, friendly illustrations. Motion: soft and quick, gentle ease-out. Fits: home goods, family services,
+banks that want to feel human. Effects: blur fade, count-up.
 
 ## Interface patterns
 

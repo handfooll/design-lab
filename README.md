@@ -38,8 +38,10 @@ Searches about 3,100 components across React Bits, Magic UI, Aceternity, Animate
 Primitives and Uiverse. `prim add` saves one into the library as a card (effect, licence, stack, motion script,
 quality gate), `prim lint` flags every colour, size or easing in your code that skips the project's tokens.
 
-**Craft reference**: `references/craft.md`, 124 short entries: type, colour, layout, interface patterns, motion,
-40 named effects with how to build each on the web, and 21 UX laws turned into questions to ask of a finished screen.
+**Craft reference**: `references/craft.md`, 144 short entries: type, colour, layout, 21 named styles (Swiss,
+editorial, neo-brutalism, bento, dark luxury and so on, each with its type, colour, layout and motion), interface
+patterns, motion, 40 named effects with how to build each on the web, and 21 UX laws turned into questions to ask of a
+finished screen.
 `design search tabular` or `design search "view transition"` finds them next to your own sites.
 
 ## Install
