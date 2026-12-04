@@ -169,7 +169,8 @@ def list_(lib):
 def search(lib, words):
     words = [w.lower() for w in words]; hits = []
     files = [(os.path.basename(d), f) for d in sites(lib) for f in glob.glob(os.path.join(d, '*.md'))] + [('library', os.path.join(lib, 'techniques.md'))] \
-          + [('primitive ' + os.path.basename(d), os.path.join(d, 'card.md')) for d in prims(lib)]
+          + [('primitive ' + os.path.basename(d), os.path.join(d, 'card.md')) for d in prims(lib)] \
+          + [('reference', os.path.join(SKILL_DIR, 'references', 'craft.md'))]
     for slug, f in files:
         if not os.path.exists(f): continue
         for block in re.split(r'\n(?=#{2,3} )', open(f).read()):
@@ -460,6 +461,9 @@ def selftest():
         out = io.StringIO()
         with contextlib.redirect_stdout(out): search(lib, ['aurora'])
         assert 'primitive reactbits-aurora' in out.getvalue(), out.getvalue()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out): search(lib, ['tabular'])
+        assert 'reference/craft.md' in out.getvalue() and '### Tabular numbers' in out.getvalue(), out.getvalue()
         assert payload_files('https://raw.githubusercontent.com/uiverse-io/galaxy/main/Buttons/a%20b.html', b'<b>', srcs)[1]['name'] == 'a b'
         # review fixes: redirects, URL→source, bad registry entries, slug collision, rejected hidden, lint edge cases
         try: RedirectGuard(allowed_hosts(srcs)).redirect_request(None, None, 302, '', {}, 'https://evil.example/x'); raise AssertionError('redirect allowed')

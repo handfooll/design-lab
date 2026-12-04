@@ -38,6 +38,10 @@ Searches about 3,100 components across React Bits, Magic UI, Aceternity, Animate
 Primitives and Uiverse. `prim add` saves one into the library as a card (effect, licence, stack, motion script,
 quality gate), `prim lint` flags every colour, size or easing in your code that skips the project's tokens.
 
+**Craft reference**: `references/craft.md`, 124 short entries: type, colour, layout, interface patterns, motion,
+40 named effects with how to build each on the web, and 21 UX laws turned into questions to ask of a finished screen.
+`design search tabular` or `design search "view transition"` finds them next to your own sites.
+
 ## Install
 
 ```
@@ -96,7 +100,7 @@ skills/design-lab/
   scripts/probe.js         token/section/component probe, injected into the page
   scripts/snap.js          per-scroll-position snapshot for the motion sampler
   references/              note + technique templates, primitive card, sources table,
-                           a starter tokens.css, a font-picking guide
+                           a starter tokens.css, a font-picking guide, the craft reference
 ```
 
 About 800 lines of scripts. `python3 skills/design-lab/scripts/dl.py selftest` checks the easing fit, pin detection,

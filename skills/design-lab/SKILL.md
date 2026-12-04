@@ -79,6 +79,9 @@ step 2's visual checks with the measurements and say the look was not judged.
   screenshot them, and let the user pick; note the result under the technique.
 - **Fonts:** when the build needs type and no captured site settles it, follow `references/fonts.md` (decision tree,
   pairing methods, picks by project type, licence check).
+- **Craft:** `references/craft.md` holds the working vocabulary (type, colour, layout, interface patterns, motion, 40
+  named effects, UX laws). Use its terms to make briefs precise ("tabular numbers", "origin-aware popover", "line
+  boil") and `design search` finds its entries. Take what the brief needs; it is not a list to apply everywhere.
 
 ## 4. Primitives: use a proven piece instead of inventing one
 
@@ -86,7 +89,8 @@ Reach for a primitive whenever the brief needs a specific effect or section (len
 aurora background, pricing with glow, cursor trail). Invented effects come out generic; tuned open-source ones don't.
 Ask for **one element, not a page**.
 
-1. **Brief the element** in one sentence plus the motion script from `primitive-card.md`: first frame, which
+1. **Brief the element** by its effect name from craft.md's effects vocabulary (text mask, blinds, line draw…), in
+   one sentence plus the motion script from `primitive-card.md`: first frame, which
    elements move and how, rhythm (together / delayed, cycle length), bounds, how it ends or loops. No "smooth and
    modern".
 2. **Search**: `design search <words>` (sites + saved primitives), then `design prim find <words> [--stack html|react]
@@ -106,7 +110,8 @@ Ask for **one element, not a page**.
    saying so. Copy the logic, never the surface: no source's demo copy, images or brand.
 7. **Check**: `design prim lint <files>` until clean (unitless JS durations are read by eye); real content in it
    (long names, long headings, empty states; `break-ui` for components); 1200 / 960 / 640 / 480 / 320;
-   `prefers-reduced-motion`; no console errors.
+   `prefers-reduced-motion`; no console errors. Then craft.md's checks on the finished screen: touch targets, layout
+   shift, tabular numbers, safe areas, contrast, interruptible motion, the decoration test, and the UX-law questions.
 8. Add the project to the card's "Used in" line.
 
 Quality beats quantity: correct light, shadow, spacing and one calm motion beat stacked glows, noise and blur.
