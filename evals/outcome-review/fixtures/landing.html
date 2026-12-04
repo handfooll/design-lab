@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flowly</title>
+<style>
+body{margin:0;font-family:Inter,sans-serif;text-align:center;background:#0b0b14;color:#c9c9d1}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:#2a1f4d;color:#b9a6ff;font-size:12px}
+h1{font-size:64px;line-height:1.5;background:linear-gradient(90deg,#7c3aed,#2563eb);-webkit-background-clip:text;color:transparent}
+.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:11px;color:#8b8b99}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:48px}
+.card{padding:32px;border-radius:16px;background:#14141f;border:1px solid #2a2a3a;box-shadow:0 0 40px #7c3aed66;border-left:4px solid #7c3aed}
+.card:hover{transform:translateY(-6px)}
+.stat{font-size:48px}
+input{padding:8px;border:1px solid #2a2a3a;background:#14141f;color:#555}
+button{padding:8px 12px;background:#7c3aed;color:#fff;border:0;border-radius:999px}
+.fade{animation:up 1s ease-in both}@keyframes up{from{opacity:0;transform:translateY(40px)}}
+</style></head><body>
+<span class="badge">✨ New: AI-powered workflows</span>
+<h1 class="fade">Supercharge your workflow. Seamlessly.</h1>
+<p class="fade">Flowly is the effortless, thoughtful way to elevate how your team works.</p>
+<button>Get started</button> <button>Learn more</button>
+<p class="eyebrow">Features</p>
+<div class="cards">
+ <div class="card fade">🚀<h3>Fast</h3><p>Blazing fast performance.</p></div>
+ <div class="card fade">🔒<h3>Secure</h3><p>Enterprise-grade security.</p></div>
+ <div class="card fade">⚡<h3>Simple</h3><p>Effortless to use.</p></div>
+</div>
+<p class="eyebrow">Trusted by teams</p>
+<div class="stat" data-count="10000">0</div><p>teams at Acme and beyond</p>
+<form><input placeholder="Your email"><button>Submit</button></form>
+</body></html>

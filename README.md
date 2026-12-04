@@ -35,14 +35,19 @@ skill keeps mixes sane (one motion language per page, two type families max, col
   ...
 ```
 Searches about 3,100 components across React Bits, Magic UI, Aceternity, Animate UI, Cult UI, Kokonut UI, Motion
-Primitives and Uiverse. `prim add` saves one into the library as a card (effect, licence, stack, motion script,
+Primitives and Uiverse, plus Canvas UI (WebGL effects on real HTML, each in several builds) and GL Transitions (467
+shader transitions). `prim add` saves one into the library as a card (effect, licence, stack, motion script,
 quality gate), `prim lint` flags every colour, size or easing in your code that skips the project's tokens.
 
-**Craft reference**: `references/craft.md`, 144 short entries: type, colour, layout, 21 named styles (Swiss,
-editorial, neo-brutalism, bento, dark luxury and so on, each with its type, colour, layout and motion), interface
-patterns, motion, 40 named effects with how to build each on the web, and 21 UX laws turned into questions to ask of a
-finished screen.
+**Craft reference**: `references/craft.md`, 219 short entries, most with real numbers: line height and tracking by size,
+OKLCH ramps and a measured accent rule, control heights, layered shadows, timing recipes for modals, popovers and
+toasts, 21 named styles (Swiss, editorial, neo-brutalism, bento, dark luxury and so on), 54 named effects with how to
+build each on the web, 21 UX laws turned into questions, and a dated list of the tells that make a page look generated.
 `design search tabular` or `design search "view transition"` finds them next to your own sites.
+
+**Review**: write a five-line direction before building, then review the finished page the same way every time: one
+verdict (blocked, approve with changes, ship it), a table of fixes by severity with exact before and after values, and
+a score-and-fix loop until it stops improving.
 
 ## Install
 
@@ -103,11 +108,13 @@ skills/design-lab/
   scripts/snap.js          per-scroll-position snapshot for the motion sampler
   references/              note + technique templates, primitive card, sources table,
                            a starter tokens.css, a font-picking guide, the craft reference
+evals/                     does the skill load when it should, and what a review catches (paid, run by hand)
 ```
 
 About 800 lines of scripts. `python3 skills/design-lab/scripts/dl.py selftest` checks the easing fit, pin detection,
 registry parsing, the fetch allowlist (redirects included), slug handling and the token lint, all offline. CI runs it
-on every push, plus syntax checks on the shell and JS and a check that the manifests haven't drifted.
+on every push, plus syntax checks on the shell and JS, a check that the manifests haven't drifted, and a skill lint
+(description length, links, long references carry a contents line, craft entries short enough for search).
 
 Primitive sources are one markdown table in `references/sources.md`. The CLI reads that table, so when a registry
 moves I fix one line, not the code.

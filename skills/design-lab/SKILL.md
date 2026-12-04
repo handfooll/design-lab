@@ -1,6 +1,6 @@
 ---
 name: design-lab
-description: Build and use a personal library of website designs. Capture any live site from the user's Safari (design tokens, type scale, colours, layout, sections, components, scroll animations measured step by step, screenshots), analyse it into tagged, reusable techniques, then search, compare and mix techniques from several sites into a new design. Also finds, vets and saves ready-made primitives (animated sections, components, text effects, backgrounds) from React Bits, Magic UI, Aceternity, Uiverse and other open libraries, and adapts them to the project's tokens instead of inventing effects. Use when the user wants to "extract/steal/copy/study a website's design", "save this site's style", "what does <site> do", "collect design ideas", "mix X's hero with Y's typography", "use my design library", "find a ready-made component/effect/section", "use React Bits/Magic UI/Uiverse", or names a reference site for a build. Also use before designing a page or building any effect from scratch, when the library or a primitive source may already hold a fitting one.
+description: Personal library of website designs plus a craft reference. Captures live sites from Safari (tokens, type, colour, sections, measured scroll motion), turns them into reusable techniques, mixes them, finds ready-made open-source effects, adapts them to project tokens, and reviews finished pages for craft and a generic, generated look. Use when the user names a reference site, wants to study, copy or mix a design, needs a ready-made effect or component, or before designing or reviewing a page.
 ---
 
 # design-lab
@@ -79,9 +79,10 @@ step 2's visual checks with the measurements and say the look was not judged.
   screenshot them, and let the user pick; note the result under the technique.
 - **Fonts:** when the build needs type and no captured site settles it, follow `references/fonts.md` (decision tree,
   pairing methods, picks by project type, licence check).
-- **Craft:** `references/craft.md` holds the working vocabulary (type, colour, layout, 21 named styles, interface
-  patterns, motion, 40 named effects, UX laws). Pick one style per page and take its type, colour, layout and motion
-  together. Use its terms to make briefs precise ("tabular numbers", "origin-aware popover", "line boil") and
+- **Craft:** `references/craft.md` holds the working vocabulary with real numbers (type, colour, layout, depth, 21
+  named styles, interface patterns, motion, 54 named effects, UX laws, direction and review, slop tells). Pick one
+  style per page and take its type, colour, layout and motion together. Use its terms to make briefs precise ("tabular
+  numbers", "origin-aware popover", "line boil") and
   `design search` finds its entries. Take what the brief needs; it is not a list to apply everywhere.
 
 ## 4. Primitives: use a proven piece instead of inventing one
@@ -117,7 +118,19 @@ Ask for **one element, not a page**.
 
 Quality beats quantity: correct light, shadow, spacing and one calm motion beat stacked glows, noise and blur.
 
-## 5. Honesty and rights
+## 5. Direction and review
+
+craft.md's last two sections hold the method; this is the order.
+1. **Before a page:** write the five-line direction and one-sentence concept, and show it to the user before building.
+   Pick the style, the captured references (`design mix`) and the primitives from it, not the other way round.
+2. **Subtract** before styling: every element must answer "what would someone lose without it?".
+3. **After building, or when asked to review a page:** render at 390 and 1280 (screenshots, looked at). Run the quick
+   looks (five-second, squint and greyscale, logo swap), the slop tells, then the checks from §4 step 7.
+4. **Report** in the review format: one verdict, then the severity table with exact before and after values.
+5. **Climb:** fix the weakest thing, render, score again; stop after two passes with no gain. On a big page, ask a
+   fresh subagent to score the screenshots without your notes.
+
+## 6. Honesty and rights
 
 - Techniques, layouts, timings and type scales are free to learn from; logos, copy, photos, video and paid fonts are
   not. Rebuild with the client's own content and licensed or free fonts (name the substitute you chose).

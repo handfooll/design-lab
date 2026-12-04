@@ -26,3 +26,27 @@ jobs:
           assert 'version' not in p and 'version' not in e, 'a pinned version would stop updates reaching users'
           print('manifests ok')
           PY
+      - name: skill lint (frontmatter, long references have contents, links resolve, search blocks fit)
+        run: |
+          python3 - <<'PY'
+          import os, re
+          d = 'skills/design-lab'
+          fm = open(f'{d}/SKILL.md').read().split('---')[1]
+          name = re.search(r'^name: (.*)$', fm, re.M).group(1).strip()
+          desc = re.search(r'^description: (.*)$', fm, re.M).group(1).strip()
+          assert name == os.path.basename(d), 'name must match the folder'
+          assert len(desc) <= 500, f'description is {len(desc)} chars; keep it under 500 (hard limit 1024)'
+          assert not re.search(r': | #', desc), 'unquoted ": " or " #" breaks YAML for some installers'
+          assert not re.search(r"\b(I|my|me)\b", desc), 'write the description in the third person'
+          for f in os.listdir(f'{d}/references'):
+              t = open(f'{d}/references/{f}').read()
+              if t.count('\n') > 100: assert 'Contents:' in '\n'.join(t.split('\n')[:25]), f'{f}: over 100 lines needs a Contents: line near the top'
+          for f in ['README.md', f'{d}/SKILL.md'] + [f'{d}/references/{x}' for x in os.listdir(f'{d}/references')]:
+              for link in re.findall(r'\]\(([^)#\s]+)', open(f).read()):
+                  if '://' in link or link.startswith('mailto:'): continue
+                  assert os.path.exists(os.path.join(os.path.dirname(f), link)), f'{f}: broken link {link}'
+          blocks = re.split(r'\n(?=#{2,3} )', open(f'{d}/references/craft.md').read())
+          long = [b.split('\n')[0] for b in blocks if len(b) > 600]
+          assert not long, f'craft.md blocks over 600 chars get cut in design search: {long}'
+          print('skill lint ok')
+          PY

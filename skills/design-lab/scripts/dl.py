@@ -367,7 +367,7 @@ def prim_find(lib, words, stack=None, online=False, refresh=False):
         if not os.path.exists(cache): continue
         vanilla_src = src['vanilla'].lower().startswith('yes')
         for it in json.load(open(cache)):
-            if stack == 'html' and not (vanilla_src or it['name'].endswith('-JS-CSS')): continue
+            if stack == 'html' and not (vanilla_src or it['name'].endswith(('-JS-CSS', '-vanilla'))): continue
             if stack == 'react' and vanilla_src: continue
             s = score(it['text'])
             mine = saved.get(resolve(f"{key}:{it['name']}", srcs)[1]) if s else None
@@ -469,6 +469,8 @@ def selftest():
         try: RedirectGuard(allowed_hosts(srcs)).redirect_request(None, None, 302, '', {}, 'https://evil.example/x'); raise AssertionError('redirect allowed')
         except SystemExit: pass
         assert resolve('https://raw.githubusercontent.com/uiverse-io/galaxy/main/Buttons/x.html', srcs)[0] == 'uiverse'
+        assert resolve('gltransitions:transitions/BookFlip.glsl', srcs) == ('gltransitions', 'https://raw.githubusercontent.com/gl-transitions/gl-transitions/master/transitions/BookFlip.glsl')
+        assert resolve('https://canvasui.dev/r/liquid-vanilla.json', srcs)[0] == 'canvasui'
         for bad in ('https://raw.githubusercontent.com/attacker/repo/main/x.html', 'https://api.github.com/repos/uiverse-io/galaxy/contents/Buttons'):
             try: resolve(bad, srcs); raise AssertionError('resolved ' + bad)
             except SystemExit: pass

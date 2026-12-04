@@ -1,7 +1,8 @@
 # Primitive sources
 
 Where `design prim` fetches ready-made primitives (sections, components, effects, backgrounds).
-Verified with curl on 2026-11-28. **`dl.py` reads the table below**: one row per source.
+Verified with curl on 2026-11-28 (Canvas UI and GL Transitions on 2026-12-04). **`dl.py` reads the table below**: one
+row per source.
 - `key` must be lowercase.
 - Index and item cells hold full https URLs.
 - `{name}` in an item pattern is replaced by the item name.
@@ -20,10 +21,17 @@ Any other host is refused.
 | kokonut | Kokonut UI | MIT | https://kokonutui.com/r/registry.json | https://kokonutui.com/r/{name}.json | React, Tailwind, motion | no |
 | motionprimitives | Motion Primitives | MIT | https://api.github.com/repos/ibelick/motion-primitives/contents/components/core | https://raw.githubusercontent.com/ibelick/motion-primitives/main/{name} | React, Tailwind, motion | no |
 | uiverse | Uiverse (galaxy) | MIT; repo not updated since 2024-09 | https://api.github.com/repos/uiverse-io/galaxy/contents/Buttons https://api.github.com/repos/uiverse-io/galaxy/contents/Cards https://api.github.com/repos/uiverse-io/galaxy/contents/Checkboxes https://api.github.com/repos/uiverse-io/galaxy/contents/Forms https://api.github.com/repos/uiverse-io/galaxy/contents/Inputs https://api.github.com/repos/uiverse-io/galaxy/contents/Notifications https://api.github.com/repos/uiverse-io/galaxy/contents/Patterns https://api.github.com/repos/uiverse-io/galaxy/contents/Radio-buttons https://api.github.com/repos/uiverse-io/galaxy/contents/Toggle-switches https://api.github.com/repos/uiverse-io/galaxy/contents/Tooltips https://api.github.com/repos/uiverse-io/galaxy/contents/loaders | https://raw.githubusercontent.com/uiverse-io/galaxy/main/{name} | HTML + CSS | yes |
+| canvasui | Canvas UI | MIT + Commons Clause: fine inside a site; no reselling or redistributing the components; check the clause before paid work | https://canvasui.dev/r/registry.json | https://canvasui.dev/r/{name}.json | WebGL / WebGPU shader effects on real HTML (three.js); React, Vue, Svelte or vanilla | per item: names ending `-vanilla` (TypeScript, port to JS by hand) |
+| gltransitions | GL Transitions | MIT for the repo; each file states its own licence in its header: copy it to the card | https://api.github.com/repos/gl-transitions/gl-transitions/contents/transitions | https://raw.githubusercontent.com/gl-transitions/gl-transitions/master/{name} | GLSL fragment shaders (image A → image B by progress); needs a small WebGL runner | yes |
 
 Item names by source:
 - React Bits: the name carries the variant, e.g. `Aurora-JS-CSS`, `Aurora-TS-TW`. For static HTML take `-JS-CSS`.
-- Registries (Magic UI, Aceternity, Animate UI, Cult, Kokonut): the slug from their site URL, e.g. `marquee`, `spotlight`.
+- Canvas UI: the same, e.g. `liquid-react`, `liquid-vanilla`, `liquid-vanilla-webgpu`. For static HTML take `-vanilla`
+  (WebGL); the `-webgpu` builds need a fallback.
+- GL Transitions: the repo path, e.g. `transitions/BookFlip.glsl`. Run it with a tiny WebGL page that draws two
+  textures and passes `progress`; the transition's own uniforms are listed at the top of the file.
+- Registries (Magic UI, Aceternity, Animate UI, Cult, Kokonut): the slug from their site URL, e.g. `marquee`,
+  `spotlight`.
 - Motion Primitives and Uiverse: the repo path, e.g. `components/core/text-effect.tsx`,
   `Buttons/0x-Sarthak_hungry-penguin-30.html`.
   - Uiverse file names are random (author_animal-N), so `prim find` can only match their category.
@@ -37,6 +45,16 @@ Item names by source:
   Load it with a pinned `<script>`/ESM import from jsDelivr, so it doesn't need fetching.
 - **Codrops demos** (github.com/codrops/*): vanilla JS / GSAP / three. No licence file in the repos;
   the Codrops site says the demos are free for commercial use. Check per repo and note it in the card.
+- **WebGL-Fluid-Simulation** (MIT): one vanilla script, the usual base for a
+  liquid cursor trail or reveal. Copy it with its licence; mouse devices only.
+- **Pretext** (MIT): measures and lays out text fast in JS, for text that flows around moving shapes.
+  A dependency, not an effect.
+- **three.js kits** (MIT): ThreeUI has free three.js landing scenes; Spark renders 3D scans (Gaussian splats);
+  three-geospatial does sky, clouds and globes. Heavy: a hero only, with a still fallback.
+- **glisse** (liquid glass, MIT): check the package before use; craft.md's "Liquid glass" covers the CSS frost.
+- **Study only, don't copy**: pokemon-cards-css is GPL-3.0 (holo foil: rebuild from craft.md's "Holographic foil");
+  ShaderGradient has no licence file; liquid-logo is PolyForm Shield (use `paper-design/shaders` instead); Shader Lab
+  needs its React runtime.
 - **21st.dev**: the registry answers 403 without an account; Magic MCP needs an API key. Skipped.
 - **Eldora UI, Skiper UI**: the index exists but the per-item pattern isn't confirmed. **Animata**: no registry.
 - **Hover.dev**: likely paid. **Shadergradient, Unicorn Studio, LottieFiles**: not checked.
