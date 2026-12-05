@@ -170,6 +170,7 @@ def search(lib, words):
     words = [w.lower() for w in words]; hits = []
     files = [(os.path.basename(d), f) for d in sites(lib) for f in glob.glob(os.path.join(d, '*.md'))] + [('library', os.path.join(lib, 'techniques.md'))] \
           + [('primitive ' + os.path.basename(d), os.path.join(d, 'card.md')) for d in prims(lib)] \
+          + [('style', f) for f in sorted(glob.glob(os.path.join(lib, 'styles', '*.md')))] \
           + [('reference', os.path.join(SKILL_DIR, 'references', f)) for f in ('craft.md', 'motion-stack.md', 'style-map.md')]
     for slug, f in files:
         if not os.path.exists(f): continue
@@ -470,6 +471,10 @@ def selftest():
         out = io.StringIO()
         with contextlib.redirect_stdout(out): search(lib, ['tie-breaks'])
         assert 'reference/style-map.md' in out.getvalue(), out.getvalue()
+        os.makedirs(os.path.join(lib, 'styles')); open(os.path.join(lib, 'styles', 'demo.md'), 'w').write('# demo\n\n## Colours\nzzcanary #0071e3\n')
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out): search(lib, ['zzcanary'])
+        assert 'style/demo.md' in out.getvalue(), out.getvalue()
         assert payload_files('https://raw.githubusercontent.com/uiverse-io/galaxy/main/Buttons/a%20b.html', b'<b>', srcs)[1]['name'] == 'a b'
         # review fixes: redirects, URL→source, bad registry entries, slug collision, rejected hidden, lint edge cases
         try: RedirectGuard(allowed_hosts(srcs)).redirect_request(None, None, 302, '', {}, 'https://evil.example/x'); raise AssertionError('redirect allowed')

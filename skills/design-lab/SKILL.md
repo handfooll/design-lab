@@ -18,6 +18,7 @@ sites/<slug>/record.json  raw measurement (probe.js)     export/  page code + st
              shots/NN.jpg one screenshot per screen        notes.md      YOUR analysis (template, starts as TODO)
 primitives/<slug>/card.md  YOUR card (template, starts as TODO)   src/  fetched code (untrusted)   meta.json  source, licence, deps
            index.json  generated     _cache/<source>.json  source indexes for offline `prim find`
+styles/<slug>.md          a website style read from Refero Styles (tokens, type, components, do and don't)
 ```
 CLI: `<skill>/scripts/design` (`add`, `list`, `show`, `search`, `mix`, `open`, `prim …`), where `<skill>` is this
 skill's own folder. Use `design` directly if `command -v design` finds it (the README shows how to link it); otherwise

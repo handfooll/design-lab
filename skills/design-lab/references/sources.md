@@ -1,5 +1,8 @@
 # Primitive sources
 
+Contents: Source table (fetched by `design prim`), Item names by source, Motion engines, Not wired (incl. 21st.dev),
+Reference only (recent.design, Refero Styles, deck.gallery).
+
 Where `design prim` fetches ready-made primitives (sections, components, effects, backgrounds).
 Verified with curl on 2026-11-28 (Canvas UI and GL Transitions on 2026-12-04). **`dl.py` reads the table below**: one
 row per source.
@@ -72,10 +75,15 @@ Item names by source:
 - **Study only, don't copy**: pokemon-cards-css is GPL-3.0 (holo foil: rebuild from craft.md's "Holographic foil");
   ShaderGradient has no licence file; liquid-logo is PolyForm Shield (use `paper-design/shaders` instead); Shader Lab
   needs its React runtime.
-- **21st.dev** (12,000+ React components): every API call needs the user's key; search is free, code retrieval is
-  paid (two free copies a day). Not fetched by the CLI. If the user wants it, they set up its MCP themselves
-  (`npx @21st-dev/cli@latest init --client claude`, key from 21st.dev/mcp). `prim add` can't fetch it, so the card is
-  made by hand from the code the user retrieved, with the author's licence written in it.
+- **21st.dev** (12,000+ React + Tailwind components): agents are welcome to read it (robots.txt `ai-input=yes`), but
+  not through `prim find` (its index needs a key). By hand, free and without a key:
+  - category list: `https://21st.dev/community/components/s/<tag>.md` (hero, pricing, navbar, background...), about
+    60 per page with author and link;
+  - component page: `https://21st.dev/@<author>/components/<slug>.md` gives description, licence, tags, live preview
+    and the install line.
+  - Install needs the user's own free key (2 installs a day; unlimited on a paid plan): the user runs
+    `npx shadcn@latest add "https://21st.dev/r/<author>/<slug>?api_key=$API_KEY_21ST"`. Never put a key in a file.
+  - Licence is per author (often MIT): check it on the page, then make the card by hand (`prim add` can't fetch it).
 - **Eldora UI, Skiper UI**: the index exists but the per-item pattern isn't confirmed. **Animata**: no registry.
 - **Hover.dev**: likely paid. **Shadergradient, Unicorn Studio, LottieFiles**: not checked.
 
@@ -83,10 +91,13 @@ Item names by source:
 
 Pictures and layouts for briefs, never code. Which gallery fits which style: `style-map.md` "Where to look".
 - **recent.design**: godly.website now redirects here. Web, motion, branding, app icons; filter by type.
-- **Refero Styles** (styles.refero.design): 2,000+ website styles, each with colours, type, spacing and a DESIGN.md.
-  Its robots.txt blocks AI crawlers, so never fetch it: the user browses it, or connects its MCP (refero.design/mcp) on
-  their own account. A DESIGN.md read from it fills `tokens.css` like a captured site would, as a reference, never as
-  the client's brand.
+- **Refero Styles** (styles.refero.design): 2,000+ real website styles, free and without sign-in. Each page gives
+  colours with roles, the full type scale, spacing, radii, shadows, components, do and don't, plus DESIGN.md, Tailwind
+  v4 and CSS variables. Its robots.txt blocks AI crawlers, so never crawl, list or bulk-copy it. When the user names
+  or links one style, read that one page and save it as `~/design-library/styles/<slug>.md` (source URL and date at
+  the top, `## ` sections), so `design search` finds it. Use it like a captured site: a reference for `tokens.css`,
+  never the client's brand; swap licensed fonts (SF Pro and the like) for free ones. Their MCP (refero.design/mcp)
+  searches the catalogue from the user's own account.
 - **deck.gallery**: presentation decks and slide design. Behind a bot wall: browse by hand, or capture one deck page
   with `design add` (Safari handles the wall).
 

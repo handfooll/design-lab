@@ -49,10 +49,11 @@ audience or content asks. Every tier above 0 gets the reduced-motion switch from
 ## Where to look
 
 ### References per style
-Own library first: `design search <style word> #<sector>`, then `design mix`. Then by hand, for pictures only, never
-code: recent.design (the old Godly gallery; filter Web or Motion), Refero Styles (website styles with a DESIGN.md each,
-through its own MCP on the user's account), deck.gallery for slide decks, plus the galleries in sources.md. A site found
-there that fits gets captured with `design add <url>` so its numbers are measured, not guessed.
+Own library first: `design search <style word> #<sector>` (captured sites, saved styles, techniques), then `design
+mix`. To widen it, by hand: Refero Styles for a style's full tokens (the user links one, it is saved to `styles/`),
+21st.dev category pages for ready React sections (free to browse, install with the user's key), recent.design (the old
+Godly gallery) and deck.gallery for pictures. A site that fits gets captured with `design add <url>`, so its numbers
+are measured, not guessed. Details and limits: sources.md.
 
 ## Style kits
 
