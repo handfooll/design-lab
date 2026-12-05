@@ -24,6 +24,7 @@ Any other host is refused.
 | canvasui | Canvas UI | MIT + Commons Clause: fine inside a site; no reselling or redistributing the components; check the clause before paid work | https://canvasui.dev/r/registry.json | https://canvasui.dev/r/{name}.json | WebGL / WebGPU shader effects on real HTML (three.js); React, Vue, Svelte or vanilla | per item: names ending `-vanilla` (TypeScript, port to JS by hand) |
 | gltransitions | GL Transitions | MIT for the repo; each file states its own licence in its header: copy it to the card | https://api.github.com/repos/gl-transitions/gl-transitions/contents/transitions | https://raw.githubusercontent.com/gl-transitions/gl-transitions/master/{name} | GLSL fragment shaders (image A → image B by progress); needs a small WebGL runner | yes |
 | vanta | Vanta | MIT; no releases since 2024 | https://api.github.com/repos/tengbao/vanta/contents/dist | https://raw.githubusercontent.com/tengbao/vanta/master/{name} | three.js r134 as `window.THREE` (p5.js for some); one script tag; see motion-stack.md | yes |
+| liquidglass | Liquid Glass JS | MIT; last updated 2025-06 | https://api.github.com/repos/dashersw/liquid-glass-js/contents | https://raw.githubusercontent.com/dashersw/liquid-glass-js/main/{name} | vanilla JS (WebGL refraction, blur, edge distortion); `container.js` and `button.js` | yes |
 
 Item names by source:
 - React Bits: the name carries the variant, e.g. `Aurora-JS-CSS`, `Aurora-TS-TW`. For static HTML take `-JS-CSS`.
@@ -42,6 +43,9 @@ Item names by source:
 
 - Vanta: the dist file, e.g. `dist/vanta.fog.min.js` (also birds, cells, clouds, clouds2, dots, globe, halo, net,
   rings, ripple, topology, trunk, waves). Usually loaded straight from jsDelivr instead; `prim add` keeps a card.
+- Liquid Glass JS: the file, `container.js` (glass panel) or `button.js` (glass button); `glass.css` holds the base
+  styles. Works in every browser, unlike Canvas UI's glass, but needs html2canvas and snapshots the page once on load:
+  only over a backdrop that doesn't change. Last updated 2025-06. Glass needs a busy backdrop and a contrast check.
 
 ## Motion engines (load from a pinned CDN, not fetched by the CLI)
 
@@ -68,14 +72,26 @@ Item names by source:
 - **Study only, don't copy**: pokemon-cards-css is GPL-3.0 (holo foil: rebuild from craft.md's "Holographic foil");
   ShaderGradient has no licence file; liquid-logo is PolyForm Shield (use `paper-design/shaders` instead); Shader Lab
   needs its React runtime.
-- **21st.dev**: the registry answers 403 without an account; Magic MCP needs an API key. Skipped.
+- **21st.dev** (12,000+ React components): every API call needs the user's key; search is free, code retrieval is
+  paid (two free copies a day). Not fetched by the CLI. If the user wants it, they set up its MCP themselves
+  (`npx @21st-dev/cli@latest init --client claude`, key from 21st.dev/mcp). `prim add` can't fetch it, so the card is
+  made by hand from the code the user retrieved, with the author's licence written in it.
 - **Eldora UI, Skiper UI**: the index exists but the per-item pattern isn't confirmed. **Animata**: no registry.
 - **Hover.dev**: likely paid. **Shadergradient, Unicorn Studio, LottieFiles**: not checked.
 
 ## Reference only (look, don't fetch)
 
-Pictures and layouts for briefs, never code: Godly, Awwwards, Land-book, Refero, Mobbin, Lapa Ninja, SaaS Landing Page,
-Dribbble, Behance, Pinterest. Rules for using them:
+Pictures and layouts for briefs, never code. Which gallery fits which style: `style-map.md` "Where to look".
+- **recent.design**: godly.website now redirects here. Web, motion, branding, app icons; filter by type.
+- **Refero Styles** (styles.refero.design): 2,000+ website styles, each with colours, type, spacing and a DESIGN.md.
+  Its robots.txt blocks AI crawlers, so never fetch it: the user browses it, or connects its MCP (refero.design/mcp) on
+  their own account. A DESIGN.md read from it fills `tokens.css` like a captured site would, as a reference, never as
+  the client's brand.
+- **deck.gallery**: presentation decks and slide design. Behind a bot wall: browse by hand, or capture one deck page
+  with `design add` (Safari handles the wall).
+
+Also: Awwwards, Land-book, Refero, Mobbin, Lapa Ninja, SaaS Landing Page, Dribbble, Behance, Pinterest. Rules for using
+them:
 - 5–10 references per project, from different projects (one for illustration, one for colour, two for buttons).
 - Sort them into folders by pattern.
 - At most 30 minutes picking.

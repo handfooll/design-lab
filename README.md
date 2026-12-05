@@ -36,8 +36,9 @@ the skill keeps mixes sane (one motion language per page, two type families max,
 ```
 Searches about 3,100 components across React Bits, Magic UI, Aceternity, Animate UI, Cult UI, Kokonut UI, Motion
 Primitives and Uiverse, plus Vanta (three.js backgrounds), Canvas UI (WebGL effects on real HTML, each in several
-builds) and GL Transitions (467 shader transitions). `prim add` saves one into the library as a card (effect, licence,
-stack, motion script, quality gate), `prim lint` flags every colour, size or easing in your code that skips the project's tokens.
+builds), GL Transitions (467 shader transitions) and Liquid Glass JS. `prim add` saves one into the library as a card
+(effect, licence, stack, motion script, quality gate), `prim lint` flags every colour, size or easing in your code
+that skips the project's tokens.
 
 **Craft reference**: `references/craft.md`, 219 short entries, most with real numbers: line height and tracking by size,
 OKLCH ramps and a measured accent rule, control heights, layered shadows, timing recipes for modals, popovers and
@@ -49,6 +50,11 @@ build each on the web, 21 UX laws turned into questions, and a dated list of the
 project's easing tokens into GSAP eases, syncs smooth scroll with ScrollTrigger, and has recipes for pinned scenes,
 split-text reveals, horizontal sections, Flip layout changes, SVG drawing and live 3D backgrounds, all off under
 reduced motion.
+
+**Style map**: `references/style-map.md` reads a brief (sector, audience, tone words, what carries the page, the
+client's own material), picks one of the 21 styles, and hands over its kit: the signature effect with a ready-made
+pick, supporting effects, a motion tier from CSS-only to WebGL, type, colour, which galleries to look at and what to
+avoid. Galleries like recent.design, Refero Styles and deck.gallery are listed for looking, not fetched.
 
 **Review**: write a five-line direction before building, then review the finished page the same way every time: one
 verdict (blocked, approve with changes, ship it), a table of fixes by severity with exact before and after values, and
